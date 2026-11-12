@@ -2185,7 +2185,14 @@ function relTime(secs, nowMs) {
   return Math.floor(d / 86400) + " days ago";
 }
 
-const APP_VERSION = "v9 · types (2nd level) · category banner pictures";
+const APP_VERSION = "v10 · picture-only banner slides";
+
+// A slide whose picture already has its own words should be shown as-is
+function slideHasText(s) { return !!(s.tagline || s.headline || s.sub || s.promoCode); }
+function slideIsPictureOnly(s) {
+  if (!s || !s.image) return false;
+  return s.pictureOnly === undefined || s.pictureOnly === null ? !slideHasText(s) : !!s.pictureOnly;
+}
 
 function promoCodeLabel(p) {
   if (!p) return "";
@@ -5309,14 +5316,25 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   const theme = resolveTheme(slide.theme);
                   const active = heroSlide === i;
                   const code = slide.promoCode ? slide.promoCode.toUpperCase() : "";
+                  const layer = { position:"absolute",inset:0,zIndex:active?2:1,opacity:active?1:0,transition:"opacity 0.7s ease",pointerEvents:active?"auto":"none" };
+                  if (slideIsPictureOnly(slide)) {
+                    // the picture already carries its own words: show all of it, nothing on top
+                    const go = slide.btn1Target && slide.btn1Target !== "none" ? slide.btn1Target : "";
+                    return (
+                      <div key={i} onClick={go ? ()=>goPromoTarget(go) : undefined} style={{ ...layer, cursor: go ? "pointer" : "default", background:"#1a0a24" }}>
+                        <img src={slide.image} alt="" aria-hidden="true" style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",filter:"blur(18px)",transform:"scale(1.12)",opacity:0.55 }}/>
+                        <img src={slide.image} alt={slide.headline || "Banner"} style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"contain" }}/>
+                      </div>
+                    );
+                  }
                   return (
-                  <div key={i} style={{ position:"absolute",inset:0,zIndex:active?2:1,opacity:active?1:0,transition:"opacity 0.7s ease",pointerEvents:active?"auto":"none" }}>
+                  <div key={i} style={layer}>
                     {slide.image
                       ? <img src={slide.image} alt="" style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center" }}/>
                       : <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,"+theme.a+","+theme.b+")" }}/>
                     }
                     <div style={{ position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(45,10,63,0.75) 0%,rgba(45,10,63,0.3) 55%,transparent 100%)" }}/>
-                    <div style={{ position:"relative",zIndex:2,padding:"50px 56px",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"60%" }}>
+                    <div style={{ position:"relative",zIndex:2,padding:"50px 72px",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"60%" }}>
                       {slide.tagline ? <div style={{ fontSize:11,color:"rgba(255,255,255,0.85)",letterSpacing:3,textTransform:"uppercase",fontWeight:600,marginBottom:10 }}>{slide.tagline}</div> : null}
                       {slide.headline ? <h1 style={{ fontSize:"clamp(22px,4vw,44px)",fontWeight:900,color:"#FFF",lineHeight:1.15,margin:"0 0 6px",textShadow:"0 2px 12px rgba(0,0,0,0.3)" }}>{slide.headline}</h1> : null}
                       {slide.sub ? <h2 style={{ fontSize:"clamp(20px,3.5vw,42px)",fontWeight:900,background:"linear-gradient(90deg,#FFB3D1,#FFD6EC)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",margin:"0 0 20px",lineHeight:1.15 }}>{slide.sub}</h2> : null}
@@ -12404,6 +12422,10 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         </select>
                       </div>
                     </div>
+                    <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 11, color: DARK, margin: "12px 0 4px", cursor: s.image ? "pointer" : "default", lineHeight: 1.5, opacity: s.image ? 1 : 0.5 }}>
+                      <input type="checkbox" disabled={!s.image} checked={slideIsPictureOnly(s)} onChange={(e) => setSlide(i, { pictureOnly: e.target.checked })} style={{ marginTop: 2 }} />
+                      <span><b>Picture only.</b> Use this when the picture already has its own words. No dark layer, text or buttons are drawn on top, the whole picture is shown, and tapping it opens the page chosen in “Button 1 opens”.</span>
+                    </label>
                     <label style={{ ...lab, marginTop: 10 }}>Colour (used when there is no picture)</label>
                     <ColorWheel size={120} value={s.theme || "pink"} onChange={(v) => setSlide(i, { theme: v })} />
                   </div>
