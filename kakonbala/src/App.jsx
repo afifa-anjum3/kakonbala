@@ -42,19 +42,19 @@ import {
 } from "recharts";
 
 /* ── Constants ─────────────────────────────────────────────────── */
-const PRIMARY = "#AD1457";
-const PURPLE = "#6A1B9A";
+const PRIMARY = "#6D3A75"; // plum (screenshot)
+const PURPLE = "#4E2958"; // dark plum (headings)
 const GOLD = "#F9A825";
-const DARK = "#2D0A3F";
-const MED = "#7B3F9E";
-const LIGHT = "#B39DCA";
+const DARK = "#4E2958";
+const MED = "#6A7282"; // soft gray text
+const LIGHT = "#9CA3AF";
 const SUCCESS = "#2E7D32";
 const WARN = "#E65100";
-const DANGER = "#C62828";
+const DANGER = "#E7000B";
 const INFO = "#1565C0";
-const GRAD = `linear-gradient(135deg,${PRIMARY} 0%,${PURPLE} 60%,#4A148C 100%)`;
-const GLASS = "rgba(255,255,255,0.75)";
-const BLUR = "blur(12px)";
+const GRAD = `linear-gradient(135deg,#7B4784 0%,${PRIMARY} 55%,#5A2D63 100%)`;
+const GLASS = "#FFFFFF";
+const BLUR = "none";
 const ADMIN_EMAIL = "afifa.anjum3@gmail.com";
 
 const CATS = {
@@ -336,16 +336,16 @@ const btn = {
   fontSize: 13,
   fontWeight: 700,
   fontFamily: "inherit",
-  boxShadow: `0 4px 15px rgba(173,20,87,0.35)`,
+  boxShadow: `0 4px 15px rgba(109,58,117,0.35)`,
 };
 const inp = {
   width: "100%",
   padding: "9px 12px",
-  border: `1.5px solid rgba(173,20,87,0.25)`,
+  border: `1.5px solid #E3D3E4`,
   borderRadius: 10,
   fontSize: 13,
   fontFamily: "inherit",
-  background: "rgba(255,255,255,0.85)",
+  background: "#FFFFFF",
   color: DARK,
   boxSizing: "border-box",
   marginTop: 2,
@@ -354,29 +354,29 @@ const glass = {
   background: GLASS,
   backdropFilter: BLUR,
   WebkitBackdropFilter: BLUR,
-  border: "1px solid rgba(255,255,255,0.5)",
-  borderRadius: 16,
-  boxShadow: "0 8px 32px rgba(106,27,154,0.12)",
+  border: "1px solid #F1E4F1",
+  borderRadius: 18,
+  boxShadow: "0 4px 20px rgba(78,41,88,0.08)",
 };
 const TH = {
   textAlign: "left",
   padding: "10px 14px",
-  background: "rgba(248,234,246,0.8)",
+  background: "#F6EDF7",
   color: PURPLE,
   fontWeight: 700,
-  borderBottom: "1px solid rgba(255,255,255,0.4)",
+  borderBottom: "1px solid #E8D8E8",
   fontSize: 12,
 };
 const TD = {
   padding: "10px 14px",
-  borderBottom: "1px solid rgba(255,255,255,0.3)",
+  borderBottom: "1px solid #F1E6F1",
   verticalAlign: "middle",
 };
 const qBtnS = {
   width: 30,
   height: 30,
-  background: "rgba(248,234,246,0.8)",
-  border: `1px solid rgba(173,20,87,0.2)`,
+  background: "rgba(246,237,247,0.8)",
+  border: `1px solid rgba(109,58,117,0.2)`,
   borderRadius: 6,
   cursor: "pointer",
   fontSize: 14,
@@ -1028,7 +1028,7 @@ function TagInput({ values, onChange, placeholder }) {
         flexWrap: "wrap",
         gap: 6,
         padding: "6px 8px",
-        border: "1.5px solid rgba(173,20,87,0.25)",
+        border: "1.5px solid rgba(109,58,117,0.25)",
         borderRadius: 10,
         background: "rgba(255,255,255,0.85)",
         minHeight: 38,
@@ -1039,8 +1039,8 @@ function TagInput({ values, onChange, placeholder }) {
         <span
           key={v}
           style={{
-            background: "rgba(173,20,87,0.1)",
-            color: "#AD1457",
+            background: "rgba(109,58,117,0.1)",
+            color: "#6D3A75",
             borderRadius: 20,
             padding: "2px 10px",
             fontSize: 12,
@@ -1057,7 +1057,7 @@ function TagInput({ values, onChange, placeholder }) {
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#AD1457",
+              color: "#6D3A75",
               fontSize: 14,
               lineHeight: 1,
               padding: 0,
@@ -1182,7 +1182,7 @@ function Carousel({ images, emoji, height, primaryImage }) {
               cursor: "pointer",
               fontSize: 16,
               fontWeight: 700,
-              color: "#AD1457",
+              color: "#6D3A75",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -1206,7 +1206,7 @@ function Carousel({ images, emoji, height, primaryImage }) {
               cursor: "pointer",
               fontSize: 16,
               fontWeight: 700,
-              color: "#AD1457",
+              color: "#6D3A75",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -1239,7 +1239,7 @@ function Carousel({ images, emoji, height, primaryImage }) {
                   height: 6,
                   borderRadius: 3,
                   cursor: "pointer",
-                  background: i === idx ? "#AD1457" : "rgba(255,255,255,0.7)",
+                  background: i === idx ? "#6D3A75" : "rgba(255,255,255,0.7)",
                   transition: "all 0.3s",
                 }}
               />
@@ -1250,7 +1250,7 @@ function Carousel({ images, emoji, height, primaryImage }) {
               position: "absolute",
               top: 6,
               right: 6,
-              background: "rgba(173,20,87,0.75)",
+              background: "rgba(109,58,117,0.75)",
               color: "#FFF",
               borderRadius: 10,
               padding: "1px 7px",
@@ -1376,7 +1376,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "rgba(255,240,252,0.4)",
+          background: "rgba(248,238,247,0.4)",
         }}
       >
         <span style={{ fontSize: 90 }}>{em}</span>
@@ -1450,7 +1450,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
               cursor: "pointer",
               fontSize: 22,
               fontWeight: 700,
-              color: "#AD1457",
+              color: "#6D3A75",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -1480,7 +1480,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
               cursor: "pointer",
               fontSize: 22,
               fontWeight: 700,
-              color: "#AD1457",
+              color: "#6D3A75",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -1520,7 +1520,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
                 height: 8,
                 borderRadius: 4,
                 cursor: "pointer",
-                background: i === idx ? "#AD1457" : "rgba(255,255,255,0.75)",
+                background: i === idx ? "#6D3A75" : "rgba(255,255,255,0.75)",
                 transition: "all 0.3s",
                 boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
               }}
@@ -1548,14 +1548,14 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
           }}
           style={{
             background: "rgba(255,255,255,0.92)",
-            border: "1px solid rgba(173,20,87,0.3)",
+            border: "1px solid rgba(109,58,117,0.3)",
             borderRadius: 8,
             width: 30,
             height: 30,
             cursor: "pointer",
             fontSize: 16,
             fontWeight: 700,
-            color: "#AD1457",
+            color: "#6D3A75",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -1571,7 +1571,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
             padding: "0 7px",
             fontSize: 11,
             fontWeight: 700,
-            color: "#6A1B9A",
+            color: "#4E2958",
             height: 30,
             display: "flex",
             alignItems: "center",
@@ -1593,14 +1593,14 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
           }}
           style={{
             background: "rgba(255,255,255,0.92)",
-            border: "1px solid rgba(173,20,87,0.3)",
+            border: "1px solid rgba(109,58,117,0.3)",
             borderRadius: 8,
             width: 30,
             height: 30,
             cursor: "pointer",
             fontSize: 16,
             fontWeight: 700,
-            color: "#AD1457",
+            color: "#6D3A75",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -1617,14 +1617,14 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
             }}
             style={{
               background: "rgba(255,255,255,0.92)",
-              border: "1px solid rgba(173,20,87,0.2)",
+              border: "1px solid rgba(109,58,117,0.2)",
               borderRadius: 8,
               padding: "0 9px",
               height: 30,
               cursor: "pointer",
               fontSize: 11,
               fontWeight: 600,
-              color: "#7B3F9E",
+              color: "#6A7282",
               boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
             }}
           >
@@ -1643,7 +1643,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
           borderRadius: 6,
           padding: "2px 8px",
           fontSize: 9,
-          color: "#7B3F9E",
+          color: "#6A7282",
           zIndex: 5,
         }}
       >
@@ -1659,7 +1659,7 @@ function ZoomableCarousel({ images, emoji, height, primaryImage }) {
             position: "absolute",
             top: 10,
             left: 10,
-            background: "rgba(173,20,87,0.7)",
+            background: "rgba(109,58,117,0.7)",
             color: "#FFF",
             borderRadius: 10,
             padding: "2px 9px",
@@ -1703,7 +1703,7 @@ function PackOptionInput({ options, onChange }) {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "rgba(173,20,87,0.06)",
+              background: "rgba(109,58,117,0.06)",
               borderRadius: 8,
               padding: "6px 10px",
             }}
@@ -1712,13 +1712,13 @@ function PackOptionInput({ options, onChange }) {
               style={{
                 fontSize: 12,
                 fontWeight: 700,
-                color: "#AD1457",
+                color: "#6D3A75",
                 flex: 1,
               }}
             >
               {o.label}
             </span>
-            <span style={{ fontSize: 12, fontWeight: 800, color: "#2D0A3F" }}>
+            <span style={{ fontSize: 12, fontWeight: 800, color: "#4E2958" }}>
               ৳{o.price}
             </span>
             <button
@@ -1747,7 +1747,7 @@ function PackOptionInput({ options, onChange }) {
           style={{
             flex: 2,
             padding: "7px 10px",
-            border: "1.5px solid rgba(173,20,87,0.25)",
+            border: "1.5px solid rgba(109,58,117,0.25)",
             borderRadius: 8,
             fontSize: 12,
             fontFamily: "inherit",
@@ -1768,7 +1768,7 @@ function PackOptionInput({ options, onChange }) {
           style={{
             flex: 1,
             padding: "7px 10px",
-            border: "1.5px solid rgba(173,20,87,0.25)",
+            border: "1.5px solid rgba(109,58,117,0.25)",
             borderRadius: 8,
             fontSize: 12,
             fontFamily: "inherit",
@@ -1785,7 +1785,7 @@ function PackOptionInput({ options, onChange }) {
           onClick={addOpt}
           style={{
             padding: "7px 14px",
-            background: "linear-gradient(135deg,#AD1457,#6A1B9A)",
+            background: "linear-gradient(135deg,#6D3A75,#4E2958)",
             color: "#FFF",
             border: "none",
             borderRadius: 8,
@@ -1799,7 +1799,7 @@ function PackOptionInput({ options, onChange }) {
           + Add
         </button>
       </div>
-      <div style={{ fontSize: 10, color: "#B39DCA", marginTop: 4 }}>
+      <div style={{ fontSize: 10, color: "#9CA3AF", marginTop: 4 }}>
         Each pack size can have a different price
       </div>
     </div>
@@ -1838,7 +1838,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
   return (
     <div
       style={{
-        border: "1.5px solid rgba(173,20,87,0.2)",
+        border: "1.5px solid rgba(109,58,117,0.2)",
         borderRadius: 10,
         padding: 12,
         background: "rgba(255,255,255,0.6)",
@@ -1847,7 +1847,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
       <div
         style={{
           fontSize: 11,
-          color: "#7B3F9E",
+          color: "#6A7282",
           fontWeight: 700,
           marginBottom: 8,
         }}
@@ -1875,7 +1875,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
                   width: 18,
                   height: 18,
                   borderRadius: "50%",
-                  background: hex || "linear-gradient(135deg,#AD1457,#6A1B9A)",
+                  background: hex || "linear-gradient(135deg,#6D3A75,#4E2958)",
                   border: "2px solid rgba(0,0,0,0.12)",
                   flexShrink: 0,
                 }}
@@ -1884,7 +1884,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
                 style={{
                   fontSize: 12,
                   fontWeight: 600,
-                  color: "#2D0A3F",
+                  color: "#4E2958",
                   flex: 1,
                 }}
               >
@@ -1897,7 +1897,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
                   ✓
                 </span>
               )}
-              <span style={{ fontSize: 11, color: "#7B3F9E" }}>
+              <span style={{ fontSize: 11, color: "#6A7282" }}>
                 {expanded === color ? "▲" : "▼"}
               </span>
             </div>
@@ -1920,7 +1920,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
                   style={{
                     flex: 1,
                     padding: "6px 10px",
-                    border: "1.5px solid rgba(173,20,87,0.2)",
+                    border: "1.5px solid rgba(109,58,117,0.2)",
                     borderRadius: 8,
                     fontSize: 11,
                     fontFamily: "inherit",
@@ -1939,7 +1939,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
                       height: 36,
                       objectFit: "cover",
                       borderRadius: 6,
-                      border: "1px solid rgba(173,20,87,0.2)",
+                      border: "1px solid rgba(109,58,117,0.2)",
                       flexShrink: 0,
                     }}
                   />
@@ -1957,7 +1957,7 @@ function ColorImageMapper({ colors, colorImages, onChange }) {
 
 /* ── Promotion popup: themes, helpers and the card customers (and the admin preview) see ── */
 const PROMO_THEMES = {
-  pink:  { label: "Rose",        a: "#AD1457", b: "#6A1B9A" },
+  pink:  { label: "Plum",        a: "#6D3A75", b: "#4E2958" },
   gold:  { label: "Gold",        a: "#F9A825", b: "#E65100" },
   green: { label: "Emerald",     a: "#2E7D32", b: "#00695C" },
   red:   { label: "Festive Red", a: "#D32F2F", b: "#8E0000" },
@@ -2185,7 +2185,7 @@ function relTime(secs, nowMs) {
   return Math.floor(d / 86400) + " days ago";
 }
 
-const APP_VERSION = "v10 · picture-only banner slides";
+const APP_VERSION = "v11 · plum & blush theme";
 
 // A slide whose picture already has its own words should be shown as-is
 function slideHasText(s) { return !!(s.tagline || s.headline || s.sub || s.promoCode); }
@@ -2304,7 +2304,7 @@ function rgbToHsv(r, g, b) {
 }
 function shadeOf(hex) {
   const rgb = hexToRgb(hex);
-  if (!rgb) return "#6A1B9A";
+  if (!rgb) return "#4E2958";
   const [h, s, v] = rgbToHsv(rgb[0], rgb[1], rgb[2]);
   const o = hsvToRgb((h + 18) % 360, Math.min(1, s * 1.05), Math.max(0.25, v * 0.62));
   return rgbToHex(o[0], o[1], o[2]);
@@ -2442,7 +2442,7 @@ function PromoCard({ title, message, promo, codeInfo, inWallet, onSave, onCta, p
   return (
     <div style={{
       borderRadius: 18, overflow: "hidden", background: "#FFF", marginBottom: 14,
-      border: "1px solid rgba(173,20,87,0.12)", boxShadow: "0 8px 28px rgba(45,10,63,0.12)",
+      border: "1px solid rgba(109,58,117,0.12)", boxShadow: "0 8px 28px rgba(52,24,58,0.12)",
     }}>
       {/* Hero: promotion image + discount tag */}
       <div style={{ position: "relative", height: hasImage ? 190 : 140, background: grad, overflow: "hidden" }}>
@@ -3034,7 +3034,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
     { status:"processing",      label:"Order Confirmed", icon:"✅", color:"#2E7D32" },
     { status:"in_packaging",    label:"Being Packaged",  icon:"📦", color:"#1565C0" },
     { status:"shipped",         label:"On the Way",      icon:"🚚", color:"#6A1B9A" },
-    { status:"delivered",       label:"Delivered",       icon:"🎉", color:"#AD1457" },
+    { status:"delivered",       label:"Delivered",       icon:"🎉", color:"#6D3A75" },
   ];
   const getTrackingStep = (status) => {
     const idx = ORDER_TIMELINE.findIndex(t => t.status === status);
@@ -3932,9 +3932,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
     return typeFilter !== "all" && g ? g : subsFor(k);
   };
   const subPill = (active) => ({
-    background: active ? "rgba(173,20,87,0.15)" : GLASS,
+    background: active ? "rgba(109,58,117,0.15)" : GLASS,
     color: active ? PRIMARY : MED,
-    border: active ? "1px solid rgba(173,20,87,0.4)" : "1px solid rgba(255,255,255,0.5)",
+    border: active ? "1px solid rgba(109,58,117,0.4)" : "1px solid rgba(255,255,255,0.5)",
     padding: "4px 14px", borderRadius: 15, cursor: "pointer", fontSize: 12, fontFamily: "inherit", fontWeight: 600,
   });
   const renderMenuGroups = (key) => groupNamesOf(key).map((g) => (
@@ -4083,7 +4083,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       style={{
         fontFamily: "'Hind Siliguri','Segoe UI',Arial,sans-serif",
         background:
-          "linear-gradient(160deg,#FFE4F0 0%,#F8D7F8 20%,#EDD6FF 40%,#F5D0FF 60%,#FFD6EC 80%,#FFE8F5 100%)",
+          "#FFF9FB",
         minHeight: "100vh",
         color: DARK,
       }}
@@ -4125,7 +4125,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             justifyContent: "space-between",
             alignItems: "center",
             padding: "20px 20px 16px",
-            borderBottom: `1px solid rgba(173,20,87,0.12)`,
+            borderBottom: `1px solid rgba(109,58,117,0.12)`,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -4137,7 +4137,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 height: 36,
                 borderRadius: "50%",
                 objectFit: "cover",
-                border: `1.5px solid rgba(173,20,87,0.3)`,
+                border: `1.5px solid rgba(109,58,117,0.3)`,
               }}
             />
             <div
@@ -4188,7 +4188,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 textAlign: "left",
                 padding: "13px 22px",
                 background:
-                  tab === key ? "rgba(173,20,87,0.06)" : "transparent",
+                  tab === key ? "rgba(109,58,117,0.06)" : "transparent",
                 border: "none",
                 cursor: "pointer",
                 fontSize: 14,
@@ -4209,7 +4209,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           <div
             style={{
               height: 1,
-              background: "rgba(173,20,87,0.1)",
+              background: "rgba(109,58,117,0.1)",
               margin: "8px 20px",
             }}
           />
@@ -4268,8 +4268,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               {expandedMenu === "jewelry" && (
                 <div
                   style={{
-                    background: "rgba(173,20,87,0.03)",
-                    borderLeft: `2px solid rgba(173,20,87,0.15)`,
+                    background: "rgba(109,58,117,0.03)",
+                    borderLeft: `2px solid rgba(109,58,117,0.15)`,
                     marginLeft: 22,
                   }}
                 >
@@ -4344,8 +4344,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               {expandedMenu === "crafts" && (
                 <div
                   style={{
-                    background: "rgba(106,27,154,0.03)",
-                    borderLeft: `2px solid rgba(106,27,154,0.15)`,
+                    background: "rgba(78,41,88,0.03)",
+                    borderLeft: `2px solid rgba(78,41,88,0.15)`,
                     marginLeft: 22,
                   }}
                 >
@@ -4507,7 +4507,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   <span style={{ fontSize: 12, transition: "transform 0.2s", transform: expandedMenu === "cat:" + cc.name ? "rotate(90deg)" : "rotate(0deg)" }}>›</span>
                 </button>
                 {expandedMenu === "cat:" + cc.name && (
-                  <div style={{ background: "rgba(173,20,87,0.03)", borderLeft: "2px solid rgba(173,20,87,0.15)", marginLeft: 22 }}>
+                  <div style={{ background: "rgba(109,58,117,0.03)", borderLeft: "2px solid rgba(109,58,117,0.15)", marginLeft: 22 }}>
                     {["", ...cc.subs].map((s) => (
                       <button
                         key={s || "__all"}
@@ -4527,7 +4527,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           <div
             style={{
               height: 1,
-              background: "rgba(173,20,87,0.1)",
+              background: "rgba(109,58,117,0.1)",
               margin: "8px 20px",
             }}
           />
@@ -4593,7 +4593,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         {/* Auth at bottom */}
         <div
           style={{
-            borderTop: `1px solid rgba(173,20,87,0.12)`,
+            borderTop: `1px solid rgba(109,58,117,0.12)`,
             padding: "16px 22px",
           }}
         >
@@ -4609,8 +4609,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     width: "100%",
                     textAlign: "left",
                     padding: "10px 14px",
-                    background: "rgba(173,20,87,0.06)",
-                    border: "1px solid rgba(173,20,87,0.15)",
+                    background: "rgba(109,58,117,0.06)",
+                    border: "1px solid rgba(109,58,117,0.15)",
                     borderRadius: 10,
                     cursor: "pointer",
                     fontFamily: "inherit",
@@ -4808,7 +4808,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           background: "rgba(255,255,255,0.88)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(173,20,87,0.1)",
+          borderBottom: "1px solid rgba(109,58,117,0.1)",
           padding: "0 32px",
           display: "flex",
           alignItems: "center",
@@ -4817,7 +4817,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           position: "sticky",
           top: 36,
           zIndex: 50,
-          boxShadow: "0 2px 20px rgba(173,20,87,0.08)",
+          boxShadow: "0 2px 20px rgba(109,58,117,0.08)",
         }}
       >
         {/* Hamburger */}
@@ -4883,7 +4883,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               width: 48,
               height: 48,
               borderRadius: "50%",
-              border: "2px solid rgba(173,20,87,0.35)",
+              border: "2px solid rgba(109,58,117,0.35)",
               objectFit: "cover",
             }}
           />
@@ -4978,7 +4978,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 alignItems: "center",
                 gap: 6,
                 background: "rgba(255,255,255,0.9)",
-                border: `1.5px solid rgba(173,20,87,0.3)`,
+                border: `1.5px solid rgba(109,58,117,0.3)`,
                 borderRadius: 20,
                 padding: "4px 12px",
               }}
@@ -5030,7 +5030,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               onClick={() => setSearchOpen(true)}
               style={{
                 background: "rgba(255,255,255,0.5)",
-                border: `1px solid rgba(173,20,87,0.2)`,
+                border: `1px solid rgba(109,58,117,0.2)`,
                 borderRadius: "50%",
                 width: 36,
                 height: 36,
@@ -5050,7 +5050,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             onClick={() => setTab("wishlist")}
             style={{
               background: "rgba(255,255,255,0.5)",
-              border: `1px solid rgba(173,20,87,0.2)`,
+              border: `1px solid rgba(109,58,117,0.2)`,
               borderRadius: "50%",
               width: 36,
               height: 36,
@@ -5091,7 +5091,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             onClick={() => setLang((l) => (l === "en" ? "bn" : "en"))}
             style={{
               background: "rgba(255,255,255,0.5)",
-              border: `1px solid rgba(173,20,87,0.2)`,
+              border: `1px solid rgba(109,58,117,0.2)`,
               borderRadius: 16,
               padding: "5px 12px",
               cursor: "pointer",
@@ -5123,7 +5123,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 onClick={handleLogout}
                 style={{
                   background: "rgba(255,255,255,0.5)",
-                  border: `1px solid rgba(173,20,87,0.2)`,
+                  border: `1px solid rgba(109,58,117,0.2)`,
                   color: MED,
                   padding: "5px 12px",
                   borderRadius: 16,
@@ -5192,7 +5192,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             zIndex: 600,
             fontSize: 13,
             fontWeight: 600,
-            boxShadow: "0 4px 20px rgba(173,20,87,0.4)",
+            boxShadow: "0 4px 20px rgba(109,58,117,0.4)",
           }}
         >
           {notif}
@@ -5202,12 +5202,12 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* 🔔 CUSTOMER "WHAT'S NEW" MODAL - stays until closed with the cross */}
       {popupNotifs.length > 0 && !isAdmin && (
         <>
-          <div style={{ position: "fixed", inset: 0, background: "rgba(45,10,63,0.65)", zIndex: 450, backdropFilter: "blur(4px)" }} />
+          <div style={{ position: "fixed", inset: 0, background: "rgba(52,24,58,0.65)", zIndex: 450, backdropFilter: "blur(4px)" }} />
           <div style={{
             position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)",
             width: "min(460px, 94vw)", maxHeight: "85vh", overflowY: "auto",
             background: "#FFF", borderRadius: 22, zIndex: 451,
-            boxShadow: "0 24px 80px rgba(173,20,87,0.4)",
+            boxShadow: "0 24px 80px rgba(109,58,117,0.4)",
           }}>
             <div style={{
               background: GRAD, padding: "18px 22px", display: "flex",
@@ -5240,7 +5240,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 ) : (
                 <div key={n.id} style={{
                   padding: "14px 16px", marginBottom: 12, borderRadius: 14,
-                  background: "rgba(255,248,255,0.9)", border: "1px solid rgba(173,20,87,0.12)",
+                  background: "rgba(255,249,251,0.9)", border: "1px solid rgba(109,58,117,0.12)",
                   borderLeft: `5px solid ${n.type === "order_update" ? "#1565C0" : PRIMARY}`,
                 }}>
                   <div style={{ fontSize: 14, fontWeight: 800, color: DARK, marginBottom: 4 }}>
@@ -5266,7 +5266,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             position: "fixed", top: 80, right: 16, width: "min(340px, calc(100vw - 32px))",
             background: "#FFF", borderRadius: 14, zIndex: 350, cursor: "pointer",
             padding: "14px 16px", borderLeft: `5px solid ${PRIMARY}`,
-            boxShadow: "0 8px 32px rgba(173,20,87,0.35)",
+            boxShadow: "0 8px 32px rgba(109,58,117,0.35)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
@@ -5292,9 +5292,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           <div>
             {/* ── HERO SLIDER ── */}
             <div style={{ marginBottom:0,position:"relative" }}>
-              <div style={{ background:"rgba(255,255,255,0.95)",backdropFilter:"blur(20px)",padding:"16px 20px",borderRadius:"20px 20px 0 0",border:"1px solid rgba(173,20,87,0.1)",borderBottom:"none" }}>
-                <div style={{ display:"flex",gap:0,borderRadius:14,overflow:"hidden",border:`2px solid ${PRIMARY}`,boxShadow:`0 4px 20px rgba(173,20,87,0.2)` }}>
-                  <select onChange={e=>{setCatFilter(e.target.value);setSubFilter("all");if(e.target.value!=="all")setTab("shop");}} style={{ padding:"13px 14px",border:"none",borderRight:`1px solid rgba(173,20,87,0.2)`,background:"rgba(173,20,87,0.06)",color:DARK,fontSize:13,fontFamily:"inherit",fontWeight:600,cursor:"pointer",outline:"none",minWidth:130 }}>
+              <div style={{ background:"rgba(255,255,255,0.95)",backdropFilter:"blur(20px)",padding:"16px 20px",borderRadius:"20px 20px 0 0",border:"1px solid rgba(109,58,117,0.1)",borderBottom:"none" }}>
+                <div style={{ display:"flex",gap:0,borderRadius:14,overflow:"hidden",border:`2px solid ${PRIMARY}`,boxShadow:`0 4px 20px rgba(109,58,117,0.2)` }}>
+                  <select onChange={e=>{setCatFilter(e.target.value);setSubFilter("all");if(e.target.value!=="all")setTab("shop");}} style={{ padding:"13px 14px",border:"none",borderRight:`1px solid rgba(109,58,117,0.2)`,background:"rgba(109,58,117,0.06)",color:DARK,fontSize:13,fontFamily:"inherit",fontWeight:600,cursor:"pointer",outline:"none",minWidth:130 }}>
                     <option value="all">All Items</option>
                     <option value="jewelry">💍 Jewelry</option>
                     <option value="crafts">🏺 Crafts</option>
@@ -5307,11 +5307,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div style={{ display:"flex",gap:8,marginTop:10,flexWrap:"wrap",alignItems:"center" }}>
                   <span style={{ fontSize:11,color:LIGHT,fontWeight:600 }}>Popular:</span>
                   {["Bangles","Mandala","Saree","Rings","Earrings","Canvas Paint"].map(tag=>(
-                    <button key={tag} onClick={()=>{setSearchQuery(tag);setTab("shop");}} style={{ fontSize:11,color:PRIMARY,background:"rgba(173,20,87,0.06)",border:"1px solid rgba(173,20,87,0.15)",borderRadius:20,padding:"3px 10px",cursor:"pointer",fontFamily:"inherit",fontWeight:600 }}>{tag}</button>
+                    <button key={tag} onClick={()=>{setSearchQuery(tag);setTab("shop");}} style={{ fontSize:11,color:PRIMARY,background:"rgba(109,58,117,0.06)",border:"1px solid rgba(109,58,117,0.15)",borderRadius:20,padding:"3px 10px",cursor:"pointer",fontFamily:"inherit",fontWeight:600 }}>{tag}</button>
                   ))}
                 </div>
               </div>
-              <div className="kk-hero" style={{ position:"relative",overflow:"hidden",height:400,borderRadius:"0 0 20px 20px",boxShadow:"0 12px 40px rgba(173,20,87,0.2)" }}>
+              <div className="kk-hero" style={{ position:"relative",overflow:"hidden",height:400,borderRadius:"0 0 20px 20px",boxShadow:"0 12px 40px rgba(109,58,117,0.2)" }}>
                 {heroSlides.map((slide,i)=>{
                   const theme = resolveTheme(slide.theme);
                   const active = heroSlide === i;
@@ -5333,11 +5333,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       ? <img src={slide.image} alt="" style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center" }}/>
                       : <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,"+theme.a+","+theme.b+")" }}/>
                     }
-                    <div style={{ position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(45,10,63,0.75) 0%,rgba(45,10,63,0.3) 55%,transparent 100%)" }}/>
+                    <div style={{ position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(52,24,58,0.75) 0%,rgba(52,24,58,0.3) 55%,transparent 100%)" }}/>
                     <div style={{ position:"relative",zIndex:2,padding:"50px 72px",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"60%" }}>
                       {slide.tagline ? <div style={{ fontSize:11,color:"rgba(255,255,255,0.85)",letterSpacing:3,textTransform:"uppercase",fontWeight:600,marginBottom:10 }}>{slide.tagline}</div> : null}
                       {slide.headline ? <h1 style={{ fontSize:"clamp(22px,4vw,44px)",fontWeight:900,color:"#FFF",lineHeight:1.15,margin:"0 0 6px",textShadow:"0 2px 12px rgba(0,0,0,0.3)" }}>{slide.headline}</h1> : null}
-                      {slide.sub ? <h2 style={{ fontSize:"clamp(20px,3.5vw,42px)",fontWeight:900,background:"linear-gradient(90deg,#FFB3D1,#FFD6EC)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",margin:"0 0 20px",lineHeight:1.15 }}>{slide.sub}</h2> : null}
+                      {slide.sub ? <h2 style={{ fontSize:"clamp(20px,3.5vw,42px)",fontWeight:900,background:"linear-gradient(90deg,#F4DDF6,#FFF0FA)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",margin:"0 0 20px",lineHeight:1.15 }}>{slide.sub}</h2> : null}
                       {code ? (
                         <button type="button" onClick={()=>handlePromoCodeTap(code)}
                           style={{ alignSelf:"flex-start",marginBottom:18,display:"flex",alignItems:"center",gap:10,padding:"8px 14px",borderRadius:12,border:"2px dashed rgba(255,255,255,0.9)",background:"rgba(255,255,255,0.15)",backdropFilter:"blur(6px)",color:"#FFF",cursor:"pointer",fontFamily:"inherit" }}>
@@ -5366,9 +5366,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <button onClick={()=>setHeroSlide(s=>(s+heroSlides.length-1)%heroSlides.length)} style={{ position:"absolute",left:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>‹</button>
                 <button onClick={()=>setHeroSlide(s=>(s+1)%heroSlides.length)} style={{ position:"absolute",right:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>›</button>
               </div>
-              <div className="kk-stats" style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",background:"rgba(255,255,255,0.92)",backdropFilter:"blur(12px)",borderRadius:"0 0 16px 16px",padding:"12px 0",marginBottom:40,boxShadow:"0 4px 20px rgba(173,20,87,0.08)" }}>
+              <div className="kk-stats" style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",background:"rgba(255,255,255,0.92)",backdropFilter:"blur(12px)",borderRadius:"0 0 16px 16px",padding:"12px 0",marginBottom:40,boxShadow:"0 4px 20px rgba(109,58,117,0.08)" }}>
                 {[[products.length+"+","Products"],["500+","Customers"],["5★","Rating"],["Free","Dhaka Delivery"]].map(([val,label],i)=>(
-                  <div key={i} style={{ textAlign:"center",borderRight:i<3?"1px solid rgba(173,20,87,0.1)":"none",padding:"4px 0" }}>
+                  <div key={i} style={{ textAlign:"center",borderRight:i<3?"1px solid rgba(109,58,117,0.1)":"none",padding:"4px 0" }}>
                     <div style={{ fontSize:20,fontWeight:900,background:GRAD,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent" }}>{val}</div>
                     <div style={{ fontSize:11,color:MED,fontWeight:600 }}>{label}</div>
                   </div>
@@ -5422,7 +5422,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         overflow: "hidden",
                         cursor: "pointer",
                         height: 300,
-                        boxShadow: "0 8px 30px rgba(173,20,87,0.18)",
+                        boxShadow: "0 8px 30px rgba(109,58,117,0.18)",
                       }}
                     >
                       {bannerImg ? (
@@ -5443,7 +5443,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                             width: "100%",
                             height: "100%",
                             background:
-                              "linear-gradient(135deg,rgba(173,20,87,0.15),rgba(106,27,154,0.15))",
+                              "linear-gradient(135deg,rgba(109,58,117,0.15),rgba(78,41,88,0.15))",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -5774,7 +5774,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             <div style={{ marginBottom:48 }}>
               <style>{".kk-hide-sb::-webkit-scrollbar{display:none}"}</style>
               <div style={{ textAlign:"center",marginBottom:28 }}>
-                <div style={{ display:"inline-block",background:"rgba(173,20,87,0.08)",border:"1px solid rgba(173,20,87,0.2)",borderRadius:20,padding:"4px 14px",fontSize:12,color:PRIMARY,fontWeight:700,marginBottom:10 }}>⭐ Happy Customers</div>
+                <div style={{ display:"inline-block",background:"rgba(109,58,117,0.08)",border:"1px solid rgba(109,58,117,0.2)",borderRadius:20,padding:"4px 14px",fontSize:12,color:PRIMARY,fontWeight:700,marginBottom:10 }}>⭐ Happy Customers</div>
                 <h2 style={{ fontSize:"clamp(20px,3vw,26px)",fontWeight:800,color:DARK,margin:0 }}>What They Say</h2>
               </div>
               {latestReviews.length === 0 ? (
@@ -5795,7 +5795,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         <p title={r.text} style={{ fontSize:13,color:MED,lineHeight:1.7,margin:"0 0 12px",fontStyle:"italic",display:"-webkit-box",WebkitLineClamp:6,WebkitBoxOrient:"vertical",overflow:"hidden" }}>“{r.text}”</p>
                         {r.imageUrl ? (
                           <img src={r.imageUrl} alt="review" onClick={()=>window.open(r.imageUrl,"_blank")}
-                            style={{ width:64,height:64,objectFit:"cover",borderRadius:10,border:"1px solid rgba(173,20,87,0.15)",cursor:"pointer",marginBottom:12 }}
+                            style={{ width:64,height:64,objectFit:"cover",borderRadius:10,border:"1px solid rgba(109,58,117,0.15)",cursor:"pointer",marginBottom:12 }}
                             onError={(ev)=>{ev.target.style.display="none";}} />
                         ) : null}
                         {r.productName ? <div style={{ fontSize:11,color:PRIMARY,fontWeight:700,marginBottom:10 }}>on {r.productName}</div> : null}
@@ -5811,8 +5811,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   </div>
                   {latestReviews.length > 1 ? (
                     <div style={{ display:"flex",justifyContent:"center",gap:10,marginTop:4 }}>
-                      <button onClick={()=>slideReviews(-1)} aria-label="Previous review" style={{ width:34,height:34,borderRadius:"50%",border:"1px solid rgba(173,20,87,0.3)",background:"#FFF",color:PRIMARY,cursor:"pointer",fontSize:18,fontWeight:700 }}>‹</button>
-                      <button onClick={()=>slideReviews(1)} aria-label="Next review" style={{ width:34,height:34,borderRadius:"50%",border:"1px solid rgba(173,20,87,0.3)",background:"#FFF",color:PRIMARY,cursor:"pointer",fontSize:18,fontWeight:700 }}>›</button>
+                      <button onClick={()=>slideReviews(-1)} aria-label="Previous review" style={{ width:34,height:34,borderRadius:"50%",border:"1px solid rgba(109,58,117,0.3)",background:"#FFF",color:PRIMARY,cursor:"pointer",fontSize:18,fontWeight:700 }}>‹</button>
+                      <button onClick={()=>slideReviews(1)} aria-label="Next review" style={{ width:34,height:34,borderRadius:"50%",border:"1px solid rgba(109,58,117,0.3)",background:"#FFF",color:PRIMARY,cursor:"pointer",fontSize:18,fontWeight:700 }}>›</button>
                     </div>
                   ) : null}
                 </div>
@@ -5826,8 +5826,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div
                   style={{
                     display: "inline-block",
-                    background: "rgba(173,20,87,0.08)",
-                    border: "1px solid rgba(173,20,87,0.2)",
+                    background: "rgba(109,58,117,0.08)",
+                    border: "1px solid rgba(109,58,117,0.2)",
                     borderRadius: 20,
                     padding: "4px 16px",
                     fontSize: 12,
@@ -5947,9 +5947,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           gap: 14,
                           alignItems: "flex-start",
                           padding: "14px 16px",
-                          background: "rgba(173,20,87,0.04)",
+                          background: "rgba(109,58,117,0.04)",
                           borderRadius: 12,
-                          border: "1px solid rgba(173,20,87,0.12)",
+                          border: "1px solid rgba(109,58,117,0.12)",
                         }}
                       >
                         <span style={{ fontSize: 22, flexShrink: 0 }}>
@@ -5985,7 +5985,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     style={{
                       borderRadius: 24,
                       overflow: "hidden",
-                      boxShadow: "0 20px 60px rgba(173,20,87,0.2)",
+                      boxShadow: "0 20px 60px rgba(109,58,117,0.2)",
                     }}
                   >
                     <img
@@ -5997,7 +5997,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       style={{
                         position: "absolute",
                         inset: 0,
-                        background: "rgba(173,20,87,0.08)",
+                        background: "rgba(109,58,117,0.08)",
                         borderRadius: 24,
                       }}
                     />
@@ -6011,8 +6011,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       background: "#FFF",
                       borderRadius: 16,
                       padding: "16px 22px",
-                      boxShadow: "0 8px 30px rgba(173,20,87,0.2)",
-                      border: `1px solid rgba(173,20,87,0.15)`,
+                      boxShadow: "0 8px 30px rgba(109,58,117,0.2)",
+                      border: `1px solid rgba(109,58,117,0.15)`,
                     }}
                   >
                     <div style={{ display: "flex", gap: 20 }}>
@@ -6074,13 +6074,13 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       icon: "🚚",
                       title: "Fast Delivery",
                       desc: "Reliable delivery across Bangladesh",
-                      color: "rgba(173,20,87,0.06)",
+                      color: "rgba(109,58,117,0.06)",
                     },
                     {
                       icon: "💎",
                       title: "Premium Quality",
                       desc: "Every product is carefully handcrafted",
-                      color: "rgba(106,27,154,0.06)",
+                      color: "rgba(78,41,88,0.06)",
                     },
                     {
                       icon: "🎁",
@@ -6107,7 +6107,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = "translateY(-6px)";
                         e.currentTarget.style.boxShadow =
-                          "0 16px 40px rgba(173,20,87,0.18)";
+                          "0 16px 40px rgba(109,58,117,0.18)";
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = "translateY(0)";
@@ -6119,7 +6119,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           width: 56,
                           height: 56,
                           borderRadius: "50%",
-                          background: "rgba(173,20,87,0.1)",
+                          background: "rgba(109,58,117,0.1)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -6477,7 +6477,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                                 fontSize: 10,
                                 padding: "2px 10px",
                                 borderRadius: 10,
-                                background: "rgba(173,20,87,0.08)",
+                                background: "rgba(109,58,117,0.08)",
                                 color: PRIMARY,
                                 cursor: "pointer",
                                 fontWeight: 600,
@@ -6759,14 +6759,14 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 backgroundImage: "url('" + ((catFilter !== "all" && catCfg.images[catFilter]) || "/banner.png") + "')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
-                boxShadow: "0 8px 32px rgba(173,20,87,0.25)",
+                boxShadow: "0 8px 32px rgba(109,58,117,0.25)",
               }}
             >
               <div
                 style={{
                   position: "absolute",
                   inset: 0,
-                  background: "rgba(255,240,252,0.45)",
+                  background: "rgba(248,238,247,0.45)",
                 }}
               />
               <div
@@ -6881,7 +6881,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       backdropFilter: BLUR,
                       boxShadow:
                         catFilter === key
-                          ? `0 2px 10px rgba(173,20,87,0.4)`
+                          ? `0 2px 10px rgba(109,58,117,0.4)`
                           : "none",
                     }}
                   >
@@ -7060,7 +7060,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       fontSize: 13,
                       background: showFilters ? GRAD : "rgba(255,255,255,0.7)",
                       color: showFilters ? "#FFF" : MED,
-                      border: `1.5px solid rgba(173,20,87,0.3)`,
+                      border: `1.5px solid rgba(109,58,117,0.3)`,
                       boxShadow: "none",
                     }}
                   >
@@ -7093,7 +7093,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     onChange={(e) => setSortBy(e.target.value)}
                     style={{
                       padding: "8px 14px",
-                      border: `1.5px solid rgba(173,20,87,0.25)`,
+                      border: `1.5px solid rgba(109,58,117,0.25)`,
                       borderRadius: 20,
                       fontSize: 13,
                       fontFamily: "inherit",
@@ -7116,8 +7116,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         display: "flex",
                         alignItems: "center",
                         gap: 4,
-                        background: "rgba(173,20,87,0.1)",
-                        border: `1px solid rgba(173,20,87,0.3)`,
+                        background: "rgba(109,58,117,0.1)",
+                        border: `1px solid rgba(109,58,117,0.3)`,
                         borderRadius: 20,
                         padding: "4px 12px",
                         fontSize: 12,
@@ -7152,8 +7152,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         display: "flex",
                         alignItems: "center",
                         gap: 4,
-                        background: "rgba(173,20,87,0.1)",
-                        border: `1px solid rgba(173,20,87,0.3)`,
+                        background: "rgba(109,58,117,0.1)",
+                        border: `1px solid rgba(109,58,117,0.3)`,
                         borderRadius: 20,
                         padding: "4px 12px",
                         fontSize: 12,
@@ -7247,10 +7247,10 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                             fontSize: 12,
                             fontWeight: 600,
                             fontFamily: "inherit",
-                            border: `1.5px solid ${priceRange[0] === min && priceRange[1] === max ? PRIMARY : "rgba(173,20,87,0.25)"}`,
+                            border: `1.5px solid ${priceRange[0] === min && priceRange[1] === max ? PRIMARY : "rgba(109,58,117,0.25)"}`,
                             background:
                               priceRange[0] === min && priceRange[1] === max
-                                ? "rgba(173,20,87,0.1)"
+                                ? "rgba(109,58,117,0.1)"
                                 : "rgba(255,255,255,0.7)",
                             color:
                               priceRange[0] === min && priceRange[1] === max
@@ -7284,7 +7284,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           style={{
                             width: "45%",
                             padding: "6px 10px",
-                            border: `1.5px solid rgba(173,20,87,0.25)`,
+                            border: `1.5px solid rgba(109,58,117,0.25)`,
                             borderRadius: 8,
                             fontSize: 12,
                             fontFamily: "inherit",
@@ -7306,7 +7306,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           style={{
                             width: "45%",
                             padding: "6px 10px",
-                            border: `1.5px solid rgba(173,20,87,0.25)`,
+                            border: `1.5px solid rgba(109,58,117,0.25)`,
                             borderRadius: 8,
                             fontSize: 12,
                             fontFamily: "inherit",
@@ -7355,9 +7355,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                               fontSize: 12,
                               fontWeight: 700,
                               fontFamily: "inherit",
-                              border: `1.5px solid ${selectedSizes.includes(s) ? PRIMARY : "rgba(173,20,87,0.25)"}`,
+                              border: `1.5px solid ${selectedSizes.includes(s) ? PRIMARY : "rgba(109,58,117,0.25)"}`,
                               background: selectedSizes.includes(s)
-                                ? "rgba(173,20,87,0.12)"
+                                ? "rgba(109,58,117,0.12)"
                                 : "rgba(255,255,255,0.7)",
                               color: selectedSizes.includes(s) ? PRIMARY : MED,
                             }}
@@ -7636,7 +7636,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   {isAdmin ? (
                     <>
                       <button onClick={() => setShowPromoComposer(true)} style={{ ...btn, padding: "8px 16px", fontSize: 12 }}>🎁 Create promo</button>
-                      <button onClick={() => setShowSendNotif(true)} style={{ padding: "8px 16px", borderRadius: 20, border: "1.5px solid " + PRIMARY, background: "rgba(173,20,87,0.06)", color: PRIMARY, fontWeight: 700, fontSize: 12, cursor: "pointer", fontFamily: "inherit" }}>📤 Send message</button>
+                      <button onClick={() => setShowSendNotif(true)} style={{ padding: "8px 16px", borderRadius: 20, border: "1.5px solid " + PRIMARY, background: "rgba(109,58,117,0.06)", color: PRIMARY, fontWeight: 700, fontSize: 12, cursor: "pointer", fontFamily: "inherit" }}>📤 Send message</button>
                     </>
                   ) : null}
                 </div>
@@ -7646,8 +7646,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 {filters.map(([key, label]) => (
                   <button key={key} onClick={() => setNotifFilter(key)}
                     style={{ padding: "6px 16px", borderRadius: 20, cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: 12,
-                      border: "1.5px solid " + (notifFilter === key ? PRIMARY : "rgba(173,20,87,0.2)"),
-                      background: notifFilter === key ? "rgba(173,20,87,0.1)" : "rgba(255,255,255,0.7)",
+                      border: "1.5px solid " + (notifFilter === key ? PRIMARY : "rgba(109,58,117,0.2)"),
+                      background: notifFilter === key ? "rgba(109,58,117,0.1)" : "rgba(255,255,255,0.7)",
                       color: notifFilter === key ? PRIMARY : MED }}>{label}</button>
                 ))}
               </div>
@@ -7661,7 +7661,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 const unread = isUnread(n);
                 const codeInfo = n.promo ? promoCodes.find((p) => p.code === n.promo.code) || null : null;
                 return (
-                  <div key={n.id} style={{ ...glass, marginBottom: 12, overflow: "hidden", borderLeft: "5px solid " + (unread ? PRIMARY : "rgba(173,20,87,0.15)") }}>
+                  <div key={n.id} style={{ ...glass, marginBottom: 12, overflow: "hidden", borderLeft: "5px solid " + (unread ? PRIMARY : "rgba(109,58,117,0.15)") }}>
                     <div onClick={() => { setOpenNotifId(open ? null : n.id); if (unread) markIdsRead([n.id]); }}
                       style={{ display: "flex", gap: 12, padding: "14px 16px", cursor: "pointer", alignItems: "flex-start" }}>
                       <div style={{ fontSize: 24, lineHeight: 1 }}>{notifIcon(n)}</div>
@@ -7738,7 +7738,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 onClick={clearDashboard}
                 style={{
                   background: "rgba(255,255,255,0.6)",
-                  border: `1px solid rgba(173,20,87,0.3)`,
+                  border: `1px solid rgba(109,58,117,0.3)`,
                   color: MED,
                   padding: "6px 14px",
                   borderRadius: 12,
@@ -8000,7 +8000,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
 
                 {/* Category manager */}
                 <button onClick={()=>setShowCatMgr(true)}
-                  style={{ ...btn,marginBottom:12,marginRight:8,background:"rgba(173,20,87,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
+                  style={{ ...btn,marginBottom:12,marginRight:8,background:"rgba(109,58,117,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
                   🗂 Manage Categories
                 </button>
 
@@ -8012,13 +8012,13 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
 
                 {/* Announcement Manager Button */}
                 <button onClick={()=>{setEditAnnounce(announcementText);setShowAnnounceMgr(true);}}
-                  style={{ ...btn,marginBottom:12,background:"rgba(173,20,87,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
+                  style={{ ...btn,marginBottom:12,background:"rgba(109,58,117,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
                   📢 Edit Announcement Ticker
                 </button>
 
                 {/* Banner Manager Button */}
                 <button onClick={openHeroMgr}
-                  style={{ ...btn,marginBottom:20,background:"rgba(173,20,87,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
+                  style={{ ...btn,marginBottom:20,background:"rgba(109,58,117,0.08)",color:PRIMARY,border:`1.5px solid ${PRIMARY}`,boxShadow:"none" }}>
                   🖼 Manage Hero Banners
                 </button>
             {/* Promo Code Manager */}
@@ -8280,7 +8280,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                                 fontSize: 11,
                                 padding: "3px 10px",
                                 borderRadius: 8,
-                                border: `1px solid rgba(173,20,87,0.3)`,
+                                border: `1px solid rgba(109,58,117,0.3)`,
                                 background: "rgba(255,255,255,0.7)",
                                 cursor: "pointer",
                                 fontWeight: 600,
@@ -8294,7 +8294,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                                 onClick={() => openPromoToAll(p.id)}
                                 style={{
                                   fontSize: 11, padding: "3px 10px", borderRadius: 8,
-                                  border: `1px solid rgba(173,20,87,0.3)`, background: "rgba(173,20,87,0.06)",
+                                  border: `1px solid rgba(109,58,117,0.3)`, background: "rgba(109,58,117,0.06)",
                                   cursor: "pointer", fontWeight: 600, color: PRIMARY,
                                 }}
                               >
@@ -8785,8 +8785,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           style={{
                             fontSize: 12,
                             color: PRIMARY,
-                            background: "rgba(173,20,87,0.08)",
-                            border: "1px dashed rgba(173,20,87,0.4)",
+                            background: "rgba(109,58,117,0.08)",
+                            border: "1px dashed rgba(109,58,117,0.4)",
                             borderRadius: 8,
                             padding: "5px 14px",
                             cursor: "pointer",
@@ -9154,8 +9154,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         </td>
                       </tr>
                       {expandedOrderId===o.id&&(
-                        <tr><td colSpan={6} style={{ padding:0,background:"rgba(255,248,255,0.5)" }}>
-                          <div style={{ padding:"14px 16px",margin:"0 8px 8px",borderRadius:12,background:"#FFF",border:"1px solid rgba(173,20,87,0.12)" }}>
+                        <tr><td colSpan={6} style={{ padding:0,background:"rgba(255,249,251,0.5)" }}>
+                          <div style={{ padding:"14px 16px",margin:"0 8px 8px",borderRadius:12,background:"#FFF",border:"1px solid rgba(109,58,117,0.12)" }}>
                             <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:16,marginBottom:14 }}>
                               <div>
                                 <div style={{ fontSize:11,fontWeight:800,color:PRIMARY,letterSpacing:1,marginBottom:6 }}>👤 CUSTOMER</div>
@@ -9180,11 +9180,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                                 {o.promoCode&&<div style={{ fontSize:11,color:SUCCESS }}>Promo: {o.promoCode} (-৳{o.discount||0})</div>}
                               </div>
                             </div>
-                            <div style={{ borderTop:"1px solid rgba(173,20,87,0.1)",paddingTop:10 }}>
+                            <div style={{ borderTop:"1px solid rgba(109,58,117,0.1)",paddingTop:10 }}>
                               <div style={{ fontSize:11,fontWeight:800,color:PRIMARY,letterSpacing:1,marginBottom:8 }}>📦 ITEMS</div>
                               <div style={{ display:"flex",flexDirection:"column",gap:6 }}>
                                 {(o.items||[]).map((item,idx)=>(
-                                  <div key={idx} style={{ display:"flex",justifyContent:"space-between",padding:"6px 10px",background:"rgba(173,20,87,0.04)",borderRadius:8 }}>
+                                  <div key={idx} style={{ display:"flex",justifyContent:"space-between",padding:"6px 10px",background:"rgba(109,58,117,0.04)",borderRadius:8 }}>
                                     <div>
                                       <span style={{ fontSize:12,fontWeight:700,color:DARK }}>{item.name}</span>
                                       <span style={{ fontSize:11,color:MED,marginLeft:8 }}>× {item.qty}</span>
@@ -9374,7 +9374,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   }}
                   style={{
                     background: "rgba(255,255,255,0.9)",
-                    border: "1px solid rgba(173,20,87,0.3)",
+                    border: "1px solid rgba(109,58,117,0.3)",
                     borderRadius: 8,
                     width: 30,
                     height: 30,
@@ -9411,7 +9411,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   }}
                   style={{
                     background: "rgba(255,255,255,0.9)",
-                    border: "1px solid rgba(173,20,87,0.3)",
+                    border: "1px solid rgba(109,58,117,0.3)",
                     borderRadius: 8,
                     width: 30,
                     height: 30,
@@ -9434,7 +9434,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     }}
                     style={{
                       background: "rgba(255,255,255,0.9)",
-                      border: "1px solid rgba(173,20,87,0.2)",
+                      border: "1px solid rgba(109,58,117,0.2)",
                       borderRadius: 8,
                       padding: "0 8px",
                       height: 30,
@@ -9492,7 +9492,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           border:
                             activeImgIdx === i
                               ? `2.5px solid ${PRIMARY}`
-                              : "2px solid rgba(173,20,87,0.15)",
+                              : "2px solid rgba(109,58,117,0.15)",
                           opacity: activeImgIdx === i ? 1 : 0.7,
                           transition: "all 0.2s",
                         }}
@@ -9637,10 +9637,10 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                             cursor: "pointer",
                             fontFamily: "inherit",
                             textAlign: "center",
-                            border: `2px solid ${selPiece === opt.label ? PRIMARY : "rgba(173,20,87,0.2)"}`,
+                            border: `2px solid ${selPiece === opt.label ? PRIMARY : "rgba(109,58,117,0.2)"}`,
                             background:
                               selPiece === opt.label
-                                ? "rgba(173,20,87,0.08)"
+                                ? "rgba(109,58,117,0.08)"
                                 : "rgba(255,255,255,0.8)",
                           }}
                         >
@@ -9696,9 +9696,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           fontSize: 12,
                           fontWeight: 700,
                           fontFamily: "inherit",
-                          border: `2px solid ${selSize === sz ? PRIMARY : "rgba(173,20,87,0.2)"}`,
+                          border: `2px solid ${selSize === sz ? PRIMARY : "rgba(109,58,117,0.2)"}`,
                           background:
-                            selSize === sz ? "rgba(173,20,87,0.08)" : "#FFF",
+                            selSize === sz ? "rgba(109,58,117,0.08)" : "#FFF",
                           color: selSize === sz ? PRIMARY : DARK,
                         }}
                       >
@@ -9776,7 +9776,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                               overflow: "hidden",
                               background:
                                 hex ||
-                                "linear-gradient(135deg,#AD1457,#6A1B9A)",
+                                "linear-gradient(135deg,#6D3A75,#4E2958)",
                               border:
                                 selColor === cl
                                   ? `3px solid ${PRIMARY}`
@@ -9859,7 +9859,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   boxShadow:
                     selectedProduct.stock === 0
                       ? "none"
-                      : "0 6px 20px rgba(173,20,87,0.4)",
+                      : "0 6px 20px rgba(109,58,117,0.4)",
                   transition: "all 0.2s",
                   fontFamily: "inherit",
                 }}
@@ -9880,7 +9880,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   fontFamily: "inherit",
                   background: "transparent",
                   color: wishlist.includes(selectedProduct.id) ? DANGER : MED,
-                  border: `2px solid ${wishlist.includes(selectedProduct.id) ? DANGER : "rgba(173,20,87,0.25)"}`,
+                  border: `2px solid ${wishlist.includes(selectedProduct.id) ? DANGER : "rgba(109,58,117,0.25)"}`,
                   borderRadius: 12,
                   cursor: "pointer",
                   marginBottom: 20,
@@ -9895,7 +9895,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               {/* Write Review Button */}
               {user && !isAdmin && (
                 <button onClick={()=>{setReviewProduct(selectedProduct);setShowReviewModal(true);setReviewRating(5);setReviewText("");setReviewImage("");}}
-                  style={{ width:"100%",padding:"11px",fontSize:13,fontWeight:700,fontFamily:"inherit",background:"rgba(173,20,87,0.06)",border:`1.5px solid ${PRIMARY}`,color:PRIMARY,borderRadius:12,cursor:"pointer",marginBottom:12 }}>
+                  style={{ width:"100%",padding:"11px",fontSize:13,fontWeight:700,fontFamily:"inherit",background:"rgba(109,58,117,0.06)",border:`1.5px solid ${PRIMARY}`,color:PRIMARY,borderRadius:12,cursor:"pointer",marginBottom:12 }}>
                   ✍️ Write a Review
                 </button>
               )}
@@ -9906,9 +9906,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 if(!pReviews.length) return null;
                 const avgRating = pReviews.reduce((s,r)=>s+r.rating,0)/pReviews.length;
                 return (
-                  <div style={{ marginBottom:16,borderTop:"1px solid rgba(173,20,87,0.1)",paddingTop:14 }}>
+                  <div style={{ marginBottom:16,borderTop:"1px solid rgba(109,58,117,0.1)",paddingTop:14 }}>
                     {/* Rating summary */}
-                    <div style={{ display:"flex",alignItems:"center",gap:12,marginBottom:14,padding:"10px 14px",background:"rgba(255,248,255,0.8)",borderRadius:12 }}>
+                    <div style={{ display:"flex",alignItems:"center",gap:12,marginBottom:14,padding:"10px 14px",background:"rgba(255,249,251,0.8)",borderRadius:12 }}>
                       <div style={{ textAlign:"center" }}>
                         <div style={{ fontSize:28,fontWeight:900,color:DARK }}>{avgRating.toFixed(1)}</div>
                         <div style={{ display:"flex",gap:1 }}>{[1,2,3,4,5].map(j=><span key={j} style={{ fontSize:14,color:j<=Math.round(avgRating)?"#F59E0B":"#DDD" }}>★</span>)}</div>
@@ -9933,7 +9933,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     </div>
                     <div style={{ fontSize:13,fontWeight:800,color:DARK,marginBottom:10 }}>Customer Reviews</div>
                     {pReviews.map(r=>(
-                      <div key={r.id} style={{ padding:"12px 14px",background:"rgba(255,248,255,0.7)",borderRadius:12,marginBottom:10,border:"1px solid rgba(173,20,87,0.08)" }}>
+                      <div key={r.id} style={{ padding:"12px 14px",background:"rgba(255,249,251,0.7)",borderRadius:12,marginBottom:10,border:"1px solid rgba(109,58,117,0.08)" }}>
                         <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:6 }}>
                           <div>
                             <div style={{ display:"flex",gap:1,marginBottom:3 }}>{[1,2,3,4,5].map(j=><span key={j} style={{ fontSize:13,color:j<=r.rating?"#F59E0B":"#DDD" }}>★</span>)}</div>
@@ -9943,7 +9943,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         </div>
                         <p style={{ fontSize:13,color:MED,margin:"0 0 8px",lineHeight:1.7 }}>{r.text}</p>
                         {r.imageUrl&&(
-                          <img src={r.imageUrl} alt="review" style={{ width:72,height:72,objectFit:"cover",borderRadius:10,border:"1px solid rgba(173,20,87,0.15)",cursor:"pointer" }}
+                          <img src={r.imageUrl} alt="review" style={{ width:72,height:72,objectFit:"cover",borderRadius:10,border:"1px solid rgba(109,58,117,0.15)",cursor:"pointer" }}
                             onClick={()=>window.open(r.imageUrl,"_blank")}/>
                         )}
                       </div>
@@ -9955,7 +9955,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               {/* Description accordion */}
               <div
                 style={{
-                  borderTop: `1px solid rgba(173,20,87,0.12)`,
+                  borderTop: `1px solid rgba(109,58,117,0.12)`,
                   paddingTop: 16,
                 }}
               >
@@ -9992,7 +9992,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div
                   style={{
                     marginTop: 24,
-                    borderTop: `1px solid rgba(173,20,87,0.12)`,
+                    borderTop: `1px solid rgba(109,58,117,0.12)`,
                     paddingTop: 16,
                   }}
                 >
@@ -10116,7 +10116,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               style={{
                 position: "fixed",
                 inset: 0,
-                background: "rgba(45,10,63,0.55)",
+                background: "rgba(52,24,58,0.55)",
                 zIndex: 200,
               }}
             />
@@ -10133,7 +10133,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 backdropFilter: "blur(20px)",
                 borderRadius: 20,
                 zIndex: 201,
-                boxShadow: "0 20px 60px rgba(173,20,87,0.3)",
+                boxShadow: "0 20px 60px rgba(109,58,117,0.3)",
               }}
             >
               <div
@@ -10597,8 +10597,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         style={{
                           fontSize: 12,
                           color: PRIMARY,
-                          background: "rgba(173,20,87,0.08)",
-                          border: "1px dashed rgba(173,20,87,0.4)",
+                          background: "rgba(109,58,117,0.08)",
+                          border: "1px dashed rgba(109,58,117,0.4)",
                           borderRadius: 8,
                           padding: "5px 14px",
                           cursor: "pointer",
@@ -10625,7 +10625,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       padding: "11px",
                       fontSize: 14,
                       background: "rgba(255,255,255,0.6)",
-                      border: `1px solid rgba(173,20,87,0.3)`,
+                      border: `1px solid rgba(109,58,117,0.3)`,
                       borderRadius: 20,
                       cursor: "pointer",
                       fontFamily: "inherit",
@@ -10650,7 +10650,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(45,10,63,0.6)",
+              background: "rgba(52,24,58,0.6)",
               zIndex: 500,
               backdropFilter: "blur(4px)",
             }}
@@ -10667,7 +10667,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               borderRadius: 24,
               overflow: "hidden",
               zIndex: 501,
-              boxShadow: "0 24px 80px rgba(173,20,87,0.35)",
+              boxShadow: "0 24px 80px rgba(109,58,117,0.35)",
             }}
           >
             <div style={{ background: GRAD, padding: "20px 28px" }}>
@@ -10687,7 +10687,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             <div
               style={{
                 display: "flex",
-                borderBottom: `1px solid rgba(173,20,87,0.15)`,
+                borderBottom: `1px solid rgba(109,58,117,0.15)`,
               }}
             >
               {[
@@ -10709,7 +10709,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     fontSize: 14,
                     fontWeight: 700,
                     background:
-                      authTab === k ? "rgba(173,20,87,0.07)" : "transparent",
+                      authTab === k ? "rgba(109,58,117,0.07)" : "transparent",
                     color: authTab === k ? PRIMARY : MED,
                     borderBottom:
                       authTab === k
@@ -10858,7 +10858,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(45,10,63,0.5)",
+              background: "rgba(52,24,58,0.5)",
               zIndex: 100,
             }}
           />
@@ -11093,7 +11093,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(45,10,63,0.6)",
+              background: "rgba(52,24,58,0.6)",
               zIndex: 200,
             }}
           />
@@ -11110,7 +11110,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               backdropFilter: "blur(20px)",
               borderRadius: 20,
               zIndex: 201,
-              boxShadow: "0 20px 60px rgba(173,20,87,0.3)",
+              boxShadow: "0 20px 60px rgba(109,58,117,0.3)",
             }}
           >
             <div
@@ -11156,7 +11156,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         ? DANGER
                         : customer.phone && validatePhone(customer.phone)
                           ? SUCCESS
-                          : "rgba(173,20,87,0.25)",
+                          : "rgba(109,58,117,0.25)",
                   }}
                   type="tel"
                   placeholder="01XXXXXXXXX or +8801XXXXXXXXX"
@@ -11208,7 +11208,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         ? DANGER
                         : customer.email && validateEmail(customer.email)
                           ? SUCCESS
-                          : "rgba(173,20,87,0.25)",
+                          : "rgba(109,58,117,0.25)",
                   }}
                   type="email"
                   placeholder="your@email.com"
@@ -11235,7 +11235,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <div
                 style={{
                   ...inp.bg,
-                  border: `1.5px solid rgba(173,20,87,0.2)`,
+                  border: `1.5px solid rgba(109,58,117,0.2)`,
                   borderRadius: 12,
                   padding: 14,
                   marginBottom: 14,
@@ -11522,7 +11522,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                         <div key={w.code} style={{
                           display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", marginBottom: 6,
                           borderRadius: 10, border: "1.5px dashed " + (w.state === "ok" ? PRIMARY : "rgba(0,0,0,0.18)"),
-                          background: w.state === "ok" ? "rgba(173,20,87,0.05)" : "rgba(0,0,0,0.03)",
+                          background: w.state === "ok" ? "rgba(109,58,117,0.05)" : "rgba(0,0,0,0.03)",
                         }}>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontFamily: "monospace", fontWeight: 800, fontSize: 13, color: w.state === "ok" ? PRIMARY : "#9E9E9E" }}>
@@ -11549,16 +11549,16 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <div style={{ marginBottom:16 }}>
                 <label style={{ fontSize:12,color:MED,fontWeight:700,display:"block",marginBottom:8 }}>💳 Payment Method</label>
                 <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:10 }}>
-                  <button onClick={()=>setPayMethod("cod")} style={{ padding:"12px",borderRadius:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:13,border:`2px solid ${payMethod==="cod"?PRIMARY:"rgba(173,20,87,0.2)"}`,background:payMethod==="cod"?"rgba(173,20,87,0.08)":"rgba(255,255,255,0.6)",color:payMethod==="cod"?PRIMARY:MED }}>
+                  <button onClick={()=>setPayMethod("cod")} style={{ padding:"12px",borderRadius:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:13,border:`2px solid ${payMethod==="cod"?PRIMARY:"rgba(109,58,117,0.2)"}`,background:payMethod==="cod"?"rgba(109,58,117,0.08)":"rgba(255,255,255,0.6)",color:payMethod==="cod"?PRIMARY:MED }}>
                     🚚 Cash on Delivery<br/><span style={{ fontSize:10,fontWeight:400 }}>Dhaka only</span>
                   </button>
-                  <button onClick={()=>setPayMethod("online")} style={{ padding:"12px",borderRadius:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:13,border:`2px solid ${payMethod==="online"?PRIMARY:"rgba(173,20,87,0.2)"}`,background:payMethod==="online"?"rgba(173,20,87,0.08)":"rgba(255,255,255,0.6)",color:payMethod==="online"?PRIMARY:MED }}>
+                  <button onClick={()=>setPayMethod("online")} style={{ padding:"12px",borderRadius:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:13,border:`2px solid ${payMethod==="online"?PRIMARY:"rgba(109,58,117,0.2)"}`,background:payMethod==="online"?"rgba(109,58,117,0.08)":"rgba(255,255,255,0.6)",color:payMethod==="online"?PRIMARY:MED }}>
                     📱 Mobile Payment<br/><span style={{ fontSize:10,fontWeight:400 }}>bKash · Nagad · Rocket</span>
                   </button>
                 </div>
                 {payMethod==="cod"&&deliveryCharge()===150&&<div style={{ fontSize:11,color:DANGER,fontWeight:600,padding:"6px 10px",background:"rgba(255,235,238,0.85)",borderRadius:8,marginBottom:8 }}>⚠ Outside Dhaka — Please use Mobile Payment</div>}
                 {payMethod==="online"&&(
-                  <div style={{ background:"rgba(255,248,255,0.95)",border:"1.5px solid rgba(173,20,87,0.2)",borderRadius:14,padding:16 }}>
+                  <div style={{ background:"rgba(255,249,251,0.95)",border:"1.5px solid rgba(109,58,117,0.2)",borderRadius:14,padding:16 }}>
                     <div style={{ fontSize:12,fontWeight:800,color:DARK,marginBottom:10 }}>Step 1 — Choose payment:</div>
                     <div style={{ display:"flex",gap:8,marginBottom:14 }}>
                       {[{name:"bKash",color:"#E2136E"},{name:"Nagad",color:"#E8222E"},{name:"Rocket",color:"#8B1A8B"}].map(({name,color})=>(
@@ -11566,21 +11566,21 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       ))}
                     </div>
                     <div style={{ fontSize:12,fontWeight:800,color:DARK,marginBottom:8 }}>Step 2 — Send ৳{finalTotal().toLocaleString()} to:</div>
-                    <div style={{ background:"#FFF",borderRadius:10,padding:"12px 16px",marginBottom:14,border:"1px solid rgba(173,20,87,0.1)",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
+                    <div style={{ background:"#FFF",borderRadius:10,padding:"12px 16px",marginBottom:14,border:"1px solid rgba(109,58,117,0.1)",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
                       <div><div style={{ fontSize:10,color:MED,fontWeight:600 }}>{selectedGateway} — Send Money (Personal)</div><div style={{ fontSize:22,fontWeight:900,color:DARK,letterSpacing:2 }}>01920-895985</div></div>
                       <div style={{ width:40,height:40,borderRadius:10,background:selectedGateway==="bKash"?"#E2136E":selectedGateway==="Nagad"?"#E8222E":"#8B1A8B",display:"flex",alignItems:"center",justifyContent:"center" }}><span style={{ color:"#FFF",fontSize:18,fontWeight:900 }}>{selectedGateway[0]}</span></div>
                     </div>
                     <div style={{ fontSize:12,fontWeight:800,color:DARK,marginBottom:8 }}>Step 3 — Enter Transaction ID:</div>
-                    <input style={{ width:"100%",padding:"10px 14px",border:`2px solid ${transactionId.length>5?"#2E7D32":"rgba(173,20,87,0.25)"}`,borderRadius:10,fontSize:14,fontFamily:"monospace",background:"#FFF",boxSizing:"border-box",letterSpacing:1,color:DARK,fontWeight:700 }} type="text" placeholder="e.g. 8FB3A2D1K9" value={transactionId} onChange={e=>setTransactionId(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""))} />
+                    <input style={{ width:"100%",padding:"10px 14px",border:`2px solid ${transactionId.length>5?"#2E7D32":"rgba(109,58,117,0.25)"}`,borderRadius:10,fontSize:14,fontFamily:"monospace",background:"#FFF",boxSizing:"border-box",letterSpacing:1,color:DARK,fontWeight:700 }} type="text" placeholder="e.g. 8FB3A2D1K9" value={transactionId} onChange={e=>setTransactionId(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""))} />
                     {transactionId.length>5&&<div style={{ fontSize:11,color:SUCCESS,fontWeight:600,marginTop:4 }}>✓ Transaction ID entered</div>}
-                    <div style={{ fontSize:10,color:LIGHT,marginTop:8,padding:"6px 10px",background:"rgba(173,20,87,0.04)",borderRadius:6 }}>📌 Find TX ID in {selectedGateway} app → Transaction History. We verify within 1 hour.</div>
+                    <div style={{ fontSize:10,color:LIGHT,marginTop:8,padding:"6px 10px",background:"rgba(109,58,117,0.04)",borderRadius:6 }}>📌 Find TX ID in {selectedGateway} app → Transaction History. We verify within 1 hour.</div>
                   </div>
                 )}
               </div>
               {/* Order summary */}
               <div
                 style={{
-                  background: "rgba(255,240,252,0.6)",
+                  background: "rgba(248,238,247,0.6)",
                   borderRadius: 12,
                   padding: "14px 16px",
                   marginBottom: 18,
@@ -11639,7 +11639,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     display: "flex",
                     justifyContent: "space-between",
                     paddingTop: 8,
-                    borderTop: "1px solid rgba(173,20,87,0.15)",
+                    borderTop: "1px solid rgba(109,58,117,0.15)",
                     marginTop: 4,
                   }}
                 >
@@ -11698,7 +11698,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(45,10,63,0.6)",
+              background: "rgba(52,24,58,0.6)",
               zIndex: 200,
               backdropFilter: "blur(4px)",
             }}
@@ -11716,7 +11716,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               background: "rgba(255,255,255,0.97)",
               borderRadius: 24,
               zIndex: 201,
-              boxShadow: "0 24px 80px rgba(173,20,87,0.3)",
+              boxShadow: "0 24px 80px rgba(109,58,117,0.3)",
             }}
           >
             <div
@@ -11827,7 +11827,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           : profileData.phone &&
                               validatePhone(profileData.phone)
                             ? SUCCESS
-                            : "rgba(173,20,87,0.25)",
+                            : "rgba(109,58,117,0.25)",
                     }}
                     type="tel"
                     placeholder="01XXXXXXXXX"
@@ -11943,12 +11943,12 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 {/* ✏️ Custom address toggle */}
                 <div style={{ marginBottom:12 }}>
                   <button type="button" onClick={()=>setUseCustomAddress(v=>!v)}
-                    style={{ fontSize:11,color:PRIMARY,background:"rgba(173,20,87,0.04)",border:`1px dashed ${PRIMARY}`,borderRadius:8,padding:"6px 14px",cursor:"pointer",fontFamily:"inherit",fontWeight:600,width:"100%",textAlign:"center" }}>
+                    style={{ fontSize:11,color:PRIMARY,background:"rgba(109,58,117,0.04)",border:`1px dashed ${PRIMARY}`,borderRadius:8,padding:"6px 14px",cursor:"pointer",fontFamily:"inherit",fontWeight:600,width:"100%",textAlign:"center" }}>
                     {useCustomAddress?"✕ Hide custom fields":"✏️ Can't find your area? Type it manually"}
                   </button>
                 </div>
                 {useCustomAddress&&(
-                  <div style={{ background:"rgba(255,248,255,0.85)",border:`1.5px solid rgba(173,20,87,0.2)`,borderRadius:12,padding:14,marginBottom:12 }}>
+                  <div style={{ background:"rgba(255,249,251,0.85)",border:`1.5px solid rgba(109,58,117,0.2)`,borderRadius:12,padding:14,marginBottom:12 }}>
                     <div style={{ fontSize:11,color:PRIMARY,fontWeight:700,marginBottom:10 }}>✏️ Enter address manually:</div>
                     <div style={{ marginBottom:8 }}>
                       <label style={{ fontSize:11,color:MED,fontWeight:700,display:"block",marginBottom:3 }}>Police Station / Thana</label>
@@ -12128,7 +12128,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               </button>
               <div
                 style={{
-                  borderTop: "1px solid rgba(173,20,87,0.12)",
+                  borderTop: "1px solid rgba(109,58,117,0.12)",
                   paddingTop: 18,
                 }}
               >
@@ -12172,7 +12172,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           background: "rgba(255,255,255,0.7)",
                           borderRadius: 10,
                           marginBottom: 8,
-                          border: "1px solid rgba(173,20,87,0.08)",
+                          border: "1px solid rgba(109,58,117,0.08)",
                         }}
                       >
                         <div>
@@ -12232,8 +12232,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* ══ CUSTOMER PROFILE MODAL ══ */}
       {showProfile&&(
         <>
-          <div onClick={()=>setShowProfile(false)} style={{ position:"fixed",inset:0,background:"rgba(45,10,63,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
-          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(500px,95vw)",maxHeight:"90vh",overflowY:"auto",background:"rgba(255,255,255,0.97)",borderRadius:24,zIndex:201,boxShadow:"0 24px 80px rgba(173,20,87,0.3)" }}>
+          <div onClick={()=>setShowProfile(false)} style={{ position:"fixed",inset:0,background:"rgba(52,24,58,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
+          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(500px,95vw)",maxHeight:"90vh",overflowY:"auto",background:"rgba(255,255,255,0.97)",borderRadius:24,zIndex:201,boxShadow:"0 24px 80px rgba(109,58,117,0.3)" }}>
             <div style={{ background:GRAD,padding:"20px 28px",display:"flex",justifyContent:"space-between",alignItems:"center",borderRadius:"24px 24px 0 0",position:"sticky",top:0,zIndex:2 }}>
               <div><div style={{ color:"#FFF",fontSize:17,fontWeight:800 }}>👤 My Account</div><div style={{ color:"rgba(255,255,255,0.8)",fontSize:11,marginTop:2 }}>{user?.email}</div></div>
               <button onClick={()=>setShowProfile(false)} style={{ background:"rgba(255,255,255,0.2)",border:"none",color:"#FFF",width:32,height:32,borderRadius:"50%",cursor:"pointer",fontSize:18,display:"flex",alignItems:"center",justifyContent:"center" }}>✕</button>
@@ -12244,7 +12244,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div><label style={{ fontSize:11,color:MED,fontWeight:700,display:"block",marginBottom:3 }}>Full Name</label><input style={inp} type="text" placeholder="Your name" value={profileData.name||""} onChange={e=>setProfileData(p=>({...p,name:e.target.value}))}/></div>
                 <div>
                   <label style={{ fontSize:11,color:MED,fontWeight:700,display:"block",marginBottom:3 }}>Phone</label>
-                  <input style={{ ...inp,borderColor:profileData.phone&&!validatePhone(profileData.phone)?DANGER:profileData.phone&&validatePhone(profileData.phone)?SUCCESS:"rgba(173,20,87,0.25)" }} type="tel" placeholder="01XXXXXXXXX" value={profileData.phone||""} onChange={e=>setProfileData(p=>({...p,phone:formatPhone(e.target.value)}))} maxLength={14}/>
+                  <input style={{ ...inp,borderColor:profileData.phone&&!validatePhone(profileData.phone)?DANGER:profileData.phone&&validatePhone(profileData.phone)?SUCCESS:"rgba(109,58,117,0.25)" }} type="tel" placeholder="01XXXXXXXXX" value={profileData.phone||""} onChange={e=>setProfileData(p=>({...p,phone:formatPhone(e.target.value)}))} maxLength={14}/>
                   {profileData.phone&&!validatePhone(profileData.phone)&&<div style={{ fontSize:10,color:DANGER,marginTop:2,fontWeight:600 }}>⚠ Invalid BD number</div>}
                   {profileData.phone&&validatePhone(profileData.phone)&&<div style={{ fontSize:10,color:SUCCESS,marginTop:2,fontWeight:600 }}>✓ Valid</div>}
                 </div>
@@ -12267,12 +12267,12 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   notify("✓ Profile saved!");setShowProfile(false);
                 }catch(e){notify("⚠ "+e.message);}
               }} style={{ ...btn,width:"100%",padding:"13px",fontSize:15,marginBottom:20 }}>💾 Save Profile</button>
-              <div style={{ borderTop:"1px solid rgba(173,20,87,0.12)",paddingTop:18,marginBottom:20 }}>
+              <div style={{ borderTop:"1px solid rgba(109,58,117,0.12)",paddingTop:18,marginBottom:20 }}>
                 <div style={{ fontSize:14,fontWeight:800,color:DARK,marginBottom:10 }}>🎟 My Wallet</div>
                 {walletAll.length===0
                   ?<div style={{ fontSize:12,color:LIGHT,textAlign:"center",padding:"10px 0" }}>No saved promos yet. Tap a promo code in an offer to save it here.</div>
                   :walletAll.map(w=>(
-                    <div key={w.code} style={{ display:"flex",alignItems:"center",gap:10,padding:"10px 12px",marginBottom:8,borderRadius:12,border:"1.5px dashed "+(w.state==="ok"||w.state==="min"?PRIMARY:"rgba(0,0,0,0.18)"),background:w.state==="ok"||w.state==="min"?"rgba(173,20,87,0.04)":"rgba(0,0,0,0.03)" }}>
+                    <div key={w.code} style={{ display:"flex",alignItems:"center",gap:10,padding:"10px 12px",marginBottom:8,borderRadius:12,border:"1.5px dashed "+(w.state==="ok"||w.state==="min"?PRIMARY:"rgba(0,0,0,0.18)"),background:w.state==="ok"||w.state==="min"?"rgba(109,58,117,0.04)":"rgba(0,0,0,0.03)" }}>
                       <div style={{ flex:1,minWidth:0 }}>
                         <div style={{ fontFamily:"monospace",fontWeight:800,fontSize:14,color:w.state==="ok"||w.state==="min"?PRIMARY:"#9E9E9E" }}>{w.code} <span style={{ fontFamily:"inherit",fontSize:11 }}>{w.label}</span></div>
                         <div style={{ fontSize:11,color:w.state==="expired"||w.state==="inactive"?DANGER:MED }}>
@@ -12284,7 +12284,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   ))}
                 {walletAll.length>0&&<div style={{ fontSize:10,color:LIGHT }}>Saved promos appear at checkout with a Use button.</div>}
               </div>
-              <div style={{ borderTop:"1px solid rgba(173,20,87,0.12)",paddingTop:18 }}>
+              <div style={{ borderTop:"1px solid rgba(109,58,117,0.12)",paddingTop:18 }}>
                 <div style={{ fontSize:14,fontWeight:800,color:DARK,marginBottom:4 }}>📦 My Orders</div>
                 <button onClick={async()=>{
                   setMyOrdersLoading(true);
@@ -12312,9 +12312,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 {myOrdersLoading&&<div style={{ fontSize:12,color:MED,textAlign:"center",padding:12 }}>Loading...</div>}
                 {!myOrdersLoading&&myOrders.length===0&&<div style={{ fontSize:13,color:LIGHT,textAlign:"center",padding:"16px 0" }}>No orders yet. Place an order to see it here!</div>}
                 {!myOrdersLoading&&myOrders.map(o=>(
-                  <div key={o.id} style={{ background:"rgba(255,255,255,0.8)",borderRadius:12,marginBottom:12,border:"1px solid rgba(173,20,87,0.1)",overflow:"hidden" }}>
+                  <div key={o.id} style={{ background:"rgba(255,255,255,0.8)",borderRadius:12,marginBottom:12,border:"1px solid rgba(109,58,117,0.1)",overflow:"hidden" }}>
                     {/* Order header */}
-                    <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 14px",borderBottom:"1px solid rgba(173,20,87,0.06)" }}>
+                    <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 14px",borderBottom:"1px solid rgba(109,58,117,0.06)" }}>
                       <div>
                         <div style={{ fontSize:12,fontWeight:700,color:DARK }}>{(o.items||[]).slice(0,2).map(i=>i.name).join(", ")||"Order"}</div>
                         <div style={{ fontSize:10,color:MED }}>{o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleDateString("en-BD"):""} · ৳{(o.total||0).toLocaleString()}</div>
@@ -12370,8 +12370,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         const codesForPicker = promoCodes.filter((p) => ["live", "scheduled"].includes(promoStatus(p)));
         return (
           <>
-            <div onClick={() => setShowBannerMgr(false)} style={{ position: "fixed", inset: 0, background: "rgba(45,10,63,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
-            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(760px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(173,20,87,0.3)" }}>
+            <div onClick={() => setShowBannerMgr(false)} style={{ position: "fixed", inset: 0, background: "rgba(52,24,58,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
+            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(760px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(109,58,117,0.3)" }}>
               <div style={{ background: GRAD, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 2, borderRadius: "20px 20px 0 0" }}>
                 <div style={{ color: "#FFF", fontSize: 17, fontWeight: 800 }}>🖼 Home Banner Slides</div>
                 <button onClick={() => setShowBannerMgr(false)} style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#FFF", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 18 }}>✕</button>
@@ -12381,19 +12381,19 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   Change the picture and the words on each slide of the big banner. Up to 6 slides. A slide with a promo code hides itself automatically when that offer ends.
                 </p>
                 {heroDraft.map((s, i) => (
-                  <div key={i} style={{ border: "1.5px solid rgba(173,20,87,0.18)", borderRadius: 14, padding: 14, marginBottom: 14, background: "rgba(255,248,255,0.6)" }}>
+                  <div key={i} style={{ border: "1.5px solid rgba(109,58,117,0.18)", borderRadius: 14, padding: 14, marginBottom: 14, background: "rgba(255,249,251,0.6)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                       <div style={{ fontSize: 13, fontWeight: 800, color: PRIMARY }}>Slide {i + 1}</div>
                       <div style={{ display: "flex", gap: 6 }}>
-                        <button onClick={() => move(i, -1)} disabled={i === 0} style={{ padding: "3px 9px", borderRadius: 8, border: "1px solid rgba(173,20,87,0.25)", background: "#FFF", cursor: i === 0 ? "default" : "pointer", opacity: i === 0 ? 0.4 : 1 }}>↑</button>
-                        <button onClick={() => move(i, 1)} disabled={i === heroDraft.length - 1} style={{ padding: "3px 9px", borderRadius: 8, border: "1px solid rgba(173,20,87,0.25)", background: "#FFF", cursor: i === heroDraft.length - 1 ? "default" : "pointer", opacity: i === heroDraft.length - 1 ? 0.4 : 1 }}>↓</button>
+                        <button onClick={() => move(i, -1)} disabled={i === 0} style={{ padding: "3px 9px", borderRadius: 8, border: "1px solid rgba(109,58,117,0.25)", background: "#FFF", cursor: i === 0 ? "default" : "pointer", opacity: i === 0 ? 0.4 : 1 }}>↑</button>
+                        <button onClick={() => move(i, 1)} disabled={i === heroDraft.length - 1} style={{ padding: "3px 9px", borderRadius: 8, border: "1px solid rgba(109,58,117,0.25)", background: "#FFF", cursor: i === heroDraft.length - 1 ? "default" : "pointer", opacity: i === heroDraft.length - 1 ? 0.4 : 1 }}>↓</button>
                         <button onClick={() => setHeroDraft((prev) => prev.filter((_, k) => k !== i))} style={{ padding: "3px 10px", borderRadius: 8, border: "1px solid rgba(198,40,40,0.3)", background: "rgba(255,235,238,0.85)", color: DANGER, cursor: "pointer", fontSize: 12, fontWeight: 600 }}>🗑 Remove</button>
                       </div>
                     </div>
                     <label style={lab}>Picture (link)</label>
                     <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 10 }}>
                       <input style={{ ...inp, flex: 1, fontSize: 12 }} placeholder="https://i.ibb.co/... (leave empty for a colour background)" value={s.image || ""} onChange={(e) => setSlide(i, { image: e.target.value })} />
-                      {s.image ? <img src={s.image} alt="" style={{ width: 64, height: 44, objectFit: "cover", borderRadius: 8, border: "1px solid rgba(173,20,87,0.2)" }} onError={(e) => { e.target.style.display = "none"; }} /> : null}
+                      {s.image ? <img src={s.image} alt="" style={{ width: 64, height: 44, objectFit: "cover", borderRadius: 8, border: "1px solid rgba(109,58,117,0.2)" }} onError={(e) => { e.target.style.display = "none"; }} /> : null}
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 10 }}>
                       <div><label style={lab}>Small text above</label><input style={inp} value={s.tagline || ""} onChange={(e) => setSlide(i, { tagline: e.target.value })} /></div>
@@ -12433,7 +12433,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
                   <button disabled={heroDraft.length >= 6}
                     onClick={() => setHeroDraft((prev) => [...prev, { image: "", tagline: "", headline: "New slide", sub: "", btn1Label: "Shop Now", btn1Target: "shop", btn2Label: "", btn2Target: "none", promoCode: "", theme: "pink" }])}
-                    style={{ padding: "9px 18px", borderRadius: 12, border: "1.5px dashed " + PRIMARY, background: "rgba(173,20,87,0.05)", color: PRIMARY, fontWeight: 700, cursor: heroDraft.length >= 6 ? "default" : "pointer", opacity: heroDraft.length >= 6 ? 0.5 : 1, fontFamily: "inherit" }}>
+                    style={{ padding: "9px 18px", borderRadius: 12, border: "1.5px dashed " + PRIMARY, background: "rgba(109,58,117,0.05)", color: PRIMARY, fontWeight: 700, cursor: heroDraft.length >= 6 ? "default" : "pointer", opacity: heroDraft.length >= 6 ? 0.5 : 1, fontFamily: "inherit" }}>
                     ➕ Add slide {heroDraft.length >= 6 ? "(max 6)" : ""}
                   </button>
                   <button onClick={resetHeroSlides} style={{ padding: "9px 18px", borderRadius: 12, border: "1px solid " + DANGER, background: "transparent", color: DANGER, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>🗑 Reset to defaults</button>
@@ -12450,15 +12450,15 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* ══ REVIEW MODAL ══ */}
       {showReviewModal && reviewProduct && (
         <>
-          <div onClick={()=>setShowReviewModal(false)} style={{ position:"fixed",inset:0,background:"rgba(45,10,63,0.65)",zIndex:300,backdropFilter:"blur(4px)" }}/>
-          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(460px,95vw)",maxHeight:"90vh",overflowY:"auto",background:"#FFF",borderRadius:20,zIndex:301,boxShadow:"0 24px 80px rgba(173,20,87,0.3)" }}>
+          <div onClick={()=>setShowReviewModal(false)} style={{ position:"fixed",inset:0,background:"rgba(52,24,58,0.65)",zIndex:300,backdropFilter:"blur(4px)" }}/>
+          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(460px,95vw)",maxHeight:"90vh",overflowY:"auto",background:"#FFF",borderRadius:20,zIndex:301,boxShadow:"0 24px 80px rgba(109,58,117,0.3)" }}>
             <div style={{ background:GRAD,padding:"18px 24px",display:"flex",justifyContent:"space-between",alignItems:"center",borderRadius:"20px 20px 0 0" }}>
               <div style={{ color:"#FFF",fontSize:16,fontWeight:800 }}>✍️ Write a Review</div>
               <button onClick={()=>setShowReviewModal(false)} style={{ background:"rgba(255,255,255,0.2)",border:"none",color:"#FFF",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:16 }}>✕</button>
             </div>
             <div style={{ padding:22 }}>
               {/* Product name */}
-              <div style={{ fontSize:13,fontWeight:700,color:DARK,marginBottom:16,padding:"8px 12px",background:"rgba(173,20,87,0.05)",borderRadius:10 }}>
+              <div style={{ fontSize:13,fontWeight:700,color:DARK,marginBottom:16,padding:"8px 12px",background:"rgba(109,58,117,0.05)",borderRadius:10 }}>
                 📦 {reviewProduct.name}
               </div>
 
@@ -12478,7 +12478,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <label style={{ fontSize:12,fontWeight:700,color:DARK,display:"block",marginBottom:6 }}>Your Review *</label>
               <textarea value={reviewText} onChange={e=>setReviewText(e.target.value)}
                 placeholder="Share your experience with this product..."
-                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(173,20,87,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:90,boxSizing:"border-box",outline:"none",color:DARK }} />
+                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(109,58,117,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:90,boxSizing:"border-box",outline:"none",color:DARK }} />
               <div style={{ fontSize:10,color:LIGHT,marginTop:3,marginBottom:14 }}>{reviewText.length}/500 characters</div>
 
               {/* Image URL */}
@@ -12487,7 +12487,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <input style={{ ...inp,fontSize:12,marginBottom:reviewImage?8:16 }} type="url" placeholder="https://i.ibb.co/..." value={reviewImage} onChange={e=>setReviewImage(e.target.value)}/>
               {reviewImage&&(
                 <div style={{ marginBottom:14 }}>
-                  <img src={reviewImage} alt="preview" style={{ height:80,borderRadius:8,objectFit:"cover",border:"1px solid rgba(173,20,87,0.2)" }} onError={e=>{e.target.style.display="none";}}/>
+                  <img src={reviewImage} alt="preview" style={{ height:80,borderRadius:8,objectFit:"cover",border:"1px solid rgba(109,58,117,0.2)" }} onError={e=>{e.target.style.display="none";}}/>
                   <div style={{ fontSize:10,color:SUCCESS,marginTop:3,fontWeight:600 }}>✓ Photo added</div>
                 </div>
               )}
@@ -12533,8 +12533,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             {[["pending","⏳ Pending"],["published","✅ Published"],["rejected","❌ Rejected"]].map(([s,l])=>(
               <button key={s} onClick={()=>setReviewFilter(s)}
                 style={{ marginRight:8,marginBottom:16,padding:"6px 18px",borderRadius:20,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:12,
-                  border:`1.5px solid ${reviewFilter===s?PRIMARY:"rgba(173,20,87,0.2)"}`,
-                  background:reviewFilter===s?"rgba(173,20,87,0.1)":"rgba(255,255,255,0.6)",
+                  border:`1.5px solid ${reviewFilter===s?PRIMARY:"rgba(109,58,117,0.2)"}`,
+                  background:reviewFilter===s?"rgba(109,58,117,0.1)":"rgba(255,255,255,0.6)",
                   color:reviewFilter===s?PRIMARY:MED }}>
                 {l} ({allReviews.filter(r=>r.status===s).length})
               </button>
@@ -12553,7 +12553,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       </div>
                       <div style={{ fontSize:11,color:PRIMARY,fontWeight:600,marginBottom:4 }}>📦 {r.productName}</div>
                       <p style={{ fontSize:13,color:MED,lineHeight:1.6,margin:"0 0 8px" }}>{r.text}</p>
-                      {r.imageUrl&&<img src={r.imageUrl} alt="review" style={{ height:70,borderRadius:8,objectFit:"cover",border:"1px solid rgba(173,20,87,0.15)" }}/>}
+                      {r.imageUrl&&<img src={r.imageUrl} alt="review" style={{ height:70,borderRadius:8,objectFit:"cover",border:"1px solid rgba(109,58,117,0.15)" }}/>}
                     </div>
                     <div style={{ display:"flex",flexDirection:"column",gap:8,flexShrink:0 }}>
                       {r.status!=="published"&&(
@@ -12577,7 +12577,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                           await deleteDoc(doc(db,"reviews",r.id));
                           notify("Review deleted.");
                         }
-                      }} style={{ padding:"7px 16px",background:"transparent",border:"1px solid rgba(173,20,87,0.2)",color:MED,borderRadius:10,cursor:"pointer",fontFamily:"inherit",fontSize:12 }}>
+                      }} style={{ padding:"7px 16px",background:"transparent",border:"1px solid rgba(109,58,117,0.2)",color:MED,borderRadius:10,cursor:"pointer",fontFamily:"inherit",fontSize:12 }}>
                         🗑 Delete
                       </button>
                     </div>
@@ -12592,10 +12592,10 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* ══ ORDER SUCCESS POPUP ══ */}
       {orderSuccessMsg && (
         <>
-          <div style={{ position:"fixed",inset:0,background:"rgba(45,10,63,0.65)",zIndex:400,backdropFilter:"blur(6px)" }}/>
+          <div style={{ position:"fixed",inset:0,background:"rgba(52,24,58,0.65)",zIndex:400,backdropFilter:"blur(6px)" }}/>
           <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
             width:"min(420px,92vw)",background:"#FFF",borderRadius:24,zIndex:401,
-            boxShadow:"0 24px 80px rgba(173,20,87,0.35)",overflow:"hidden",textAlign:"center" }}>
+            boxShadow:"0 24px 80px rgba(109,58,117,0.35)",overflow:"hidden",textAlign:"center" }}>
             {/* Header */}
             <div style={{ background:orderSuccessMsg.type==="cod"?GRAD:"linear-gradient(135deg,#1565C0,#283593)",padding:"28px 24px 20px" }}>
               <div style={{ fontSize:52,marginBottom:8 }}>
@@ -12647,8 +12647,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* ══ ANNOUNCEMENT MANAGER ══ */}
       {showAnnounceMgr && (
         <>
-          <div onClick={()=>setShowAnnounceMgr(false)} style={{ position:"fixed",inset:0,background:"rgba(45,10,63,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
-          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(500px,95vw)",background:"#FFF",borderRadius:20,zIndex:201,boxShadow:"0 24px 80px rgba(173,20,87,0.3)",overflow:"hidden" }}>
+          <div onClick={()=>setShowAnnounceMgr(false)} style={{ position:"fixed",inset:0,background:"rgba(52,24,58,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
+          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(500px,95vw)",background:"#FFF",borderRadius:20,zIndex:201,boxShadow:"0 24px 80px rgba(109,58,117,0.3)",overflow:"hidden" }}>
             <div style={{ background:GRAD,padding:"18px 24px",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
               <div style={{ color:"#FFF",fontSize:16,fontWeight:800 }}>📢 Announcement Ticker</div>
               <button onClick={()=>setShowAnnounceMgr(false)} style={{ background:"rgba(255,255,255,0.2)",border:"none",color:"#FFF",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:16 }}>✕</button>
@@ -12658,7 +12658,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <label style={{ fontSize:12,fontWeight:700,color:DARK,display:"block",marginBottom:6 }}>Announcement Text</label>
               <textarea value={editAnnounce} onChange={e=>setEditAnnounce(e.target.value)}
                 placeholder="🌸 Handmade with Love  •  🚚 Free Delivery in Dhaka over ৳1500  •  🎁 Gift Wrapping Available"
-                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(173,20,87,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:100,boxSizing:"border-box",outline:"none",color:DARK,lineHeight:1.7 }}/>
+                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(109,58,117,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:100,boxSizing:"border-box",outline:"none",color:DARK,lineHeight:1.7 }}/>
               <div style={{ fontSize:10,color:LIGHT,marginTop:6,marginBottom:16 }}>Preview: <span style={{ color:PRIMARY,fontWeight:600 }}>{editAnnounce.slice(0,60)}{editAnnounce.length>60?"...":""}</span></div>
 
               {/* Quick add buttons */}
@@ -12667,7 +12667,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <div style={{ display:"flex",gap:6,flexWrap:"wrap" }}>
                   {["🌸 Handmade with Love","🚚 Free Delivery in Dhaka over ৳1500","🎁 Gift Wrapping Available","✨ New Arrivals Every Week","💎 100% Authentic","🔥 Sale On Now","📦 Free Delivery on orders above ৳2000"].map(t=>(
                     <button key={t} onClick={()=>setEditAnnounce(a=>a?(a+"  •  "+t):t)}
-                      style={{ fontSize:10,padding:"4px 10px",borderRadius:16,cursor:"pointer",background:"rgba(173,20,87,0.06)",border:"1px solid rgba(173,20,87,0.2)",color:PRIMARY,fontFamily:"inherit" }}>
+                      style={{ fontSize:10,padding:"4px 10px",borderRadius:16,cursor:"pointer",background:"rgba(109,58,117,0.06)",border:"1px solid rgba(109,58,117,0.2)",color:PRIMARY,fontFamily:"inherit" }}>
                       + {t.slice(0,20)}
                     </button>
                   ))}
@@ -12697,12 +12697,12 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           <div onClick={()=>setShowNotifPanel(false)} style={{ position:"fixed",inset:0,zIndex:199 }}/>
           <div style={{ position:"fixed",top:100,right:20,width:"min(360px,95vw)",maxHeight:"70vh",overflowY:"auto",
             background:"rgba(255,255,255,0.97)",backdropFilter:"blur(20px)",borderRadius:16,zIndex:200,
-            boxShadow:"0 8px 40px rgba(173,20,87,0.2)",border:"1px solid rgba(173,20,87,0.1)" }}>
-            <div style={{ padding:"14px 16px",borderBottom:"1px solid rgba(173,20,87,0.1)",display:"flex",justifyContent:"space-between",alignItems:"center",position:"sticky",top:0,background:"rgba(255,255,255,0.97)",borderRadius:"16px 16px 0 0" }}>
+            boxShadow:"0 8px 40px rgba(109,58,117,0.2)",border:"1px solid rgba(109,58,117,0.1)" }}>
+            <div style={{ padding:"14px 16px",borderBottom:"1px solid rgba(109,58,117,0.1)",display:"flex",justifyContent:"space-between",alignItems:"center",position:"sticky",top:0,background:"rgba(255,255,255,0.97)",borderRadius:"16px 16px 0 0" }}>
               <div style={{ fontSize:14,fontWeight:800,color:DARK }}>🔔 Notifications</div>
               <div style={{ display:"flex",gap:8,alignItems:"center" }}>
                 {isAdmin&&<button onClick={()=>{setShowPromoComposer(true);setShowNotifPanel(false);}} style={{ fontSize:11,color:"#FFF",background:GRAD,border:"none",borderRadius:8,padding:"3px 10px",cursor:"pointer",fontFamily:"inherit",fontWeight:700 }}>🎁 Promo</button>}
-                {isAdmin&&<button onClick={()=>{setShowSendNotif(true);setShowNotifPanel(false);}} style={{ fontSize:11,color:PRIMARY,background:"rgba(173,20,87,0.08)",border:`1px solid rgba(173,20,87,0.2)`,borderRadius:8,padding:"3px 10px",cursor:"pointer",fontFamily:"inherit",fontWeight:600 }}>📤 Send</button>}
+                {isAdmin&&<button onClick={()=>{setShowSendNotif(true);setShowNotifPanel(false);}} style={{ fontSize:11,color:PRIMARY,background:"rgba(109,58,117,0.08)",border:`1px solid rgba(109,58,117,0.2)`,borderRadius:8,padding:"3px 10px",cursor:"pointer",fontFamily:"inherit",fontWeight:600 }}>📤 Send</button>}
                 <button onClick={()=>setShowNotifPanel(false)} style={{ background:"none",border:"none",fontSize:16,cursor:"pointer",color:MED }}>✕</button>
               </div>
             </div>
@@ -12710,11 +12710,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               ?<div style={{ padding:28,textAlign:"center",color:LIGHT,fontSize:13 }}>No notifications yet</div>
               :notifications.slice(0,20).map(n=>(
                 <div key={n.id} onClick={()=>{if(n.type==="promo"&&n.promo&&!isAdmin)setPopupNotifs([n]);if(n.link==="orders")setTab("orders");if(n.link==="profile")setShowProfile(true);setShowNotifPanel(false);}}
-                  style={{ padding:"12px 16px",borderBottom:"1px solid rgba(173,20,87,0.06)",cursor:"pointer",
-                    background:panelNewIds.has(n.id)?"rgba(173,20,87,0.04)":"transparent",
+                  style={{ padding:"12px 16px",borderBottom:"1px solid rgba(109,58,117,0.06)",cursor:"pointer",
+                    background:panelNewIds.has(n.id)?"rgba(109,58,117,0.04)":"transparent",
                     transition:"background 0.15s" }}
-                  onMouseEnter={e=>e.currentTarget.style.background="rgba(173,20,87,0.06)"}
-                  onMouseLeave={e=>e.currentTarget.style.background=panelNewIds.has(n.id)?"rgba(173,20,87,0.04)":"transparent"}>
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(109,58,117,0.06)"}
+                  onMouseLeave={e=>e.currentTarget.style.background=panelNewIds.has(n.id)?"rgba(109,58,117,0.04)":"transparent"}>
                   <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start" }}>
                     <div style={{ fontWeight:panelNewIds.has(n.id)?700:500,fontSize:13,color:DARK,marginBottom:3 }}>{n.title}</div>
                     {panelNewIds.has(n.id)&&<div style={{ width:8,height:8,borderRadius:"50%",background:PRIMARY,flexShrink:0,marginTop:4 }}/>}
@@ -12725,7 +12725,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               ))
             }
             <button onClick={()=>{setTab("notifications");setShowNotifPanel(false);}}
-              style={{ width:"100%",padding:"12px",background:"rgba(255,248,255,0.98)",border:"none",borderTop:"1px solid rgba(173,20,87,0.1)",color:PRIMARY,fontWeight:800,fontSize:12,cursor:"pointer",fontFamily:"inherit",position:"sticky",bottom:0 }}>
+              style={{ width:"100%",padding:"12px",background:"rgba(255,249,251,0.98)",border:"none",borderTop:"1px solid rgba(109,58,117,0.1)",color:PRIMARY,fontWeight:800,fontSize:12,cursor:"pointer",fontFamily:"inherit",position:"sticky",bottom:0 }}>
               View all notifications →
             </button>
           </div>
@@ -12735,8 +12735,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       {/* ══ SEND NOTIFICATION MODAL (Admin) ══ */}
       {showSendNotif && isAdmin && (
         <>
-          <div onClick={()=>setShowSendNotif(false)} style={{ position:"fixed",inset:0,background:"rgba(45,10,63,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
-          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(440px,95vw)",background:"#FFF",borderRadius:20,zIndex:201,boxShadow:"0 24px 80px rgba(173,20,87,0.3)",overflow:"hidden" }}>
+          <div onClick={()=>setShowSendNotif(false)} style={{ position:"fixed",inset:0,background:"rgba(52,24,58,0.6)",zIndex:200,backdropFilter:"blur(4px)" }}/>
+          <div style={{ position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:"min(440px,95vw)",background:"#FFF",borderRadius:20,zIndex:201,boxShadow:"0 24px 80px rgba(109,58,117,0.3)",overflow:"hidden" }}>
             <div style={{ background:GRAD,padding:"18px 24px",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
               <div style={{ color:"#FFF",fontSize:16,fontWeight:800 }}>📤 Send Notification</div>
               <button onClick={()=>setShowSendNotif(false)} style={{ background:"rgba(255,255,255,0.2)",border:"none",color:"#FFF",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:16 }}>✕</button>
@@ -12747,8 +12747,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 {[["all","👥 All Customers"],["promo","🎟 Promo Alert"],["update","📦 Order Update"]].map(([v,l])=>(
                   <button key={v} onClick={()=>setNotifTarget(v)}
                     style={{ flex:1,padding:"8px 6px",borderRadius:10,cursor:"pointer",fontFamily:"inherit",fontWeight:700,fontSize:11,
-                      border:`1.5px solid ${notifTarget===v?PRIMARY:"rgba(173,20,87,0.2)"}`,
-                      background:notifTarget===v?"rgba(173,20,87,0.08)":"#FFF",
+                      border:`1.5px solid ${notifTarget===v?PRIMARY:"rgba(109,58,117,0.2)"}`,
+                      background:notifTarget===v?"rgba(109,58,117,0.08)":"#FFF",
                       color:notifTarget===v?PRIMARY:MED }}>{l}</button>
                 ))}
               </div>
@@ -12757,11 +12757,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               <label style={{ fontSize:12,fontWeight:700,color:DARK,display:"block",marginBottom:6 }}>Message</label>
               <textarea value={notifMsg.split("||")[1]||""} onChange={e=>setNotifMsg((notifMsg.split("||")[0]||"")+"||"+e.target.value)}
                 placeholder="e.g. Use code SAVE20 for 20% off your next order!"
-                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(173,20,87,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:80,boxSizing:"border-box",outline:"none" }}/>
+                style={{ width:"100%",padding:"10px 14px",border:`1.5px solid rgba(109,58,117,0.25)`,borderRadius:10,fontSize:13,fontFamily:"inherit",resize:"vertical",minHeight:80,boxSizing:"border-box",outline:"none" }}/>
               <div style={{ display:"flex",gap:8,marginTop:14 }}>
                 {[["🎟 Promo Code Ready","Use your promo code now for special discounts!"],["🆕 New Arrivals","Check out our latest handmade products!"],["🚚 Free Delivery","Free delivery on orders above ৳1500 today!"]].map(([t,m])=>(
                   <button key={t} onClick={()=>setNotifMsg(t+"||"+m)}
-                    style={{ flex:1,padding:"5px 4px",borderRadius:8,cursor:"pointer",fontSize:9,background:"rgba(173,20,87,0.06)",border:"1px solid rgba(173,20,87,0.15)",color:PRIMARY,fontFamily:"inherit" }}>{t.slice(0,12)}</button>
+                    style={{ flex:1,padding:"5px 4px",borderRadius:8,cursor:"pointer",fontSize:9,background:"rgba(109,58,117,0.06)",border:"1px solid rgba(109,58,117,0.15)",color:PRIMARY,fontFamily:"inherit" }}>{t.slice(0,12)}</button>
                 ))}
               </div>
               <button onClick={async()=>{
@@ -12798,8 +12798,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         };
         return (
           <>
-            <div onClick={() => setShowPromoComposer(false)} style={{ position: "fixed", inset: 0, background: "rgba(45,10,63,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
-            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(960px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(173,20,87,0.3)" }}>
+            <div onClick={() => setShowPromoComposer(false)} style={{ position: "fixed", inset: 0, background: "rgba(52,24,58,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
+            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(960px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(109,58,117,0.3)" }}>
               <div style={{ background: GRAD, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 2, borderRadius: "20px 20px 0 0" }}>
                 <div style={{ color: "#FFF", fontSize: 17, fontWeight: 800 }}>🎁 Create Promo Popup</div>
                 <button onClick={() => setShowPromoComposer(false)} style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#FFF", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 18 }}>✕</button>
@@ -12890,7 +12890,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   {audKind === "everyone" ? (
                     <div style={{ fontSize: 10, color: LIGHT, marginBottom: 12 }}>Shown to everyone who visits: logged-in customers and guests.</div>
                   ) : (
-                    <div style={{ border: "1px solid rgba(173,20,87,0.15)", borderRadius: 12, padding: 10, marginBottom: 12 }}>
+                    <div style={{ border: "1px solid rgba(109,58,117,0.15)", borderRadius: 12, padding: 10, marginBottom: 12 }}>
                       <div style={{ fontSize: 11, fontWeight: 700, color: DARK, marginBottom: 6 }}>
                         {aud.recipients.length} selected · {aud.matched.length} matched
                         {aud.unreachable ? " · " + aud.unreachable + " have no account (can't receive offers)" : ""}
@@ -12937,7 +12937,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 {/* ── Live preview ── */}
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 800, color: DARK, marginBottom: 8 }}>👁 Live preview — what customers will see</div>
-                  <div style={{ background: "rgba(45,10,63,0.07)", borderRadius: 16, padding: 14 }}>
+                  <div style={{ background: "rgba(52,24,58,0.07)", borderRadius: 16, padding: 14 }}>
                     <PromoCard
                       preview
                       title={d.title || "Your headline appears here"}
@@ -12971,7 +12971,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 <span key={"l" + s} style={{ ...chipBase, background: "#F1ECF4", color: LIGHT }} title="Built-in">{s}</span>
               ))}
               {extras.map((s) => (
-                <span key={"x" + s} style={{ ...chipBase, background: "rgba(173,20,87,0.1)", color: PRIMARY }}>
+                <span key={"x" + s} style={{ ...chipBase, background: "rgba(109,58,117,0.1)", color: PRIMARY }}>
                   {s}
                   <button onClick={() => removeSubcategory(slot, s)} title="Remove"
                     style={{ background: "none", border: "none", cursor: "pointer", color: PRIMARY, fontSize: 14, lineHeight: 1, padding: 0 }}>×</button>
@@ -12994,7 +12994,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           const url = catCfg.images[key] || "";
           const busy = uploadingCat === key;
           return (
-            <div data-banner={key} style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-start", marginBottom: 14, padding: 10, borderRadius: 12, background: "rgba(173,20,87,0.04)" }}>
+            <div data-banner={key} style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-start", marginBottom: 14, padding: 10, borderRadius: 12, background: "rgba(109,58,117,0.04)" }}>
               <div style={{ width: 120, height: 70, borderRadius: 10, overflow: "hidden", background: "#F1ECF4", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", color: LIGHT, fontSize: 11, textAlign: "center" }}>
                 {url ? <img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(ev) => { ev.target.style.display = "none"; }} /> : "No banner picture"}
               </div>
@@ -13024,13 +13024,13 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           const groups = groupsOf(key, catCfg);
           const d = groupDraft[key] || {};
           return (
-            <div style={{ marginTop: 14, borderTop: "1px dashed rgba(173,20,87,0.25)", paddingTop: 12 }}>
+            <div style={{ marginTop: 14, borderTop: "1px dashed rgba(109,58,117,0.25)", paddingTop: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 800, color: PRIMARY, marginBottom: 2 }}>Types (second level)</div>
               <div style={{ fontSize: 11, color: LIGHT, marginBottom: 10 }}>
                 For example Handmade and Readymade. Customers then browse {title} → type → subcategory.
               </div>
               {Object.keys(groups).map((g) => (
-                <div key={g} data-type={g} style={{ border: "1px solid rgba(173,20,87,0.15)", borderRadius: 12, padding: 12, marginBottom: 10, background: "rgba(255,248,255,0.6)" }}>
+                <div key={g} data-type={g} style={{ border: "1px solid rgba(109,58,117,0.15)", borderRadius: 12, padding: 12, marginBottom: 10, background: "rgba(255,249,251,0.6)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                     <div style={{ fontSize: 13, fontWeight: 800, color: DARK }}>▸ {g} <span style={{ fontSize: 11, color: LIGHT, fontWeight: 600 }}>· {groupInUse(products, key, g)} product(s)</span></div>
                     <button onClick={() => removeGroup(key, g)} style={dangerBtn}>Remove type</button>
@@ -13056,7 +13056,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         const categoryCard = ({ key, title, custom, lockedSubs, extraSubs }) => {
           const count = products.filter((p) => p.category === key).length;
           return (
-            <div key={key} data-cat={key} style={{ border: "1px solid rgba(173,20,87,0.15)", borderRadius: 14, padding: 14, marginBottom: 14 }}>
+            <div key={key} data-cat={key} style={{ border: "1px solid rgba(109,58,117,0.15)", borderRadius: 14, padding: 14, marginBottom: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: DARK }}>{title} <span style={{ fontSize: 11, color: LIGHT, fontWeight: 600 }}>· {count} product{count === 1 ? "" : "s"}</span></div>
                 {custom ? <button onClick={() => removeCategory(key)} style={dangerBtn}>🗑 Delete</button> : null}
@@ -13070,14 +13070,14 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         };
 
         const clothingCard = (
-          <div key="clothing" data-cat="clothing" style={{ border: "1px solid rgba(173,20,87,0.15)", borderRadius: 14, padding: 14, marginBottom: 14 }}>
+          <div key="clothing" data-cat="clothing" style={{ border: "1px solid rgba(109,58,117,0.15)", borderRadius: 14, padding: 14, marginBottom: 14 }}>
             <div style={{ fontSize: 14, fontWeight: 800, color: DARK, marginBottom: 10 }}>👗 Clothing <span style={{ fontSize: 11, color: LIGHT, fontWeight: 600 }}>· {products.filter((p) => p.category === "clothing").length} products</span></div>
             {imageRow("clothing")}
             <div style={{ fontSize: 11, color: LIGHT, marginBottom: 10 }}>Clothing already has its own second level: Women, Men and Child. Add more subcategories to each below.</div>
             {Object.keys(CATS.clothing.groups).map((g) => {
               const locked = CATS.clothing.groups[g];
               return (
-                <div key={g} style={{ border: "1px solid rgba(173,20,87,0.12)", borderRadius: 12, padding: 12, marginBottom: 10 }}>
+                <div key={g} style={{ border: "1px solid rgba(109,58,117,0.12)", borderRadius: 12, padding: 12, marginBottom: 10 }}>
                   <div style={{ fontSize: 13, fontWeight: 800, color: DARK, marginBottom: 8 }}>▸ {g}</div>
                   {subEditor({ slot: "clothing:" + g, locked, extras: (catCfg.extraSubs["clothing:" + g] || []).filter((s) => !locked.includes(s)) })}
                 </div>
@@ -13088,8 +13088,8 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
 
         return (
           <>
-            <div onClick={() => setShowCatMgr(false)} style={{ position: "fixed", inset: 0, background: "rgba(45,10,63,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
-            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(760px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(173,20,87,0.3)" }}>
+            <div onClick={() => setShowCatMgr(false)} style={{ position: "fixed", inset: 0, background: "rgba(52,24,58,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
+            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(760px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(109,58,117,0.3)" }}>
               <div style={{ background: GRAD, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 2, borderRadius: "20px 20px 0 0" }}>
                 <div style={{ color: "#FFF", fontSize: 17, fontWeight: 800 }}>🗂 Categories</div>
                 <button onClick={() => setShowCatMgr(false)} style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#FFF", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 18 }}>✕</button>
@@ -13103,7 +13103,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 ) : null}
 
                 {/* New category */}
-                <div style={{ border: "1.5px dashed " + PRIMARY, borderRadius: 14, padding: 16, marginBottom: 20, background: "rgba(173,20,87,0.03)" }}>
+                <div style={{ border: "1.5px dashed " + PRIMARY, borderRadius: 14, padding: 16, marginBottom: 20, background: "rgba(109,58,117,0.03)" }}>
                   <div style={{ fontSize: 14, fontWeight: 800, color: PRIMARY, marginBottom: 12 }}>➕ New category</div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 90px", gap: 10, marginBottom: 10 }}>
                     <div>
@@ -13118,7 +13118,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                     {["🛍", "👜", "🧴", "🎁", "🕯", "🧵", "🌿", "🏠", "💄", "👒", "📿", "🧸", "🖼", "🎀"].map((em) => (
                       <button key={em} type="button" onClick={() => setCatForm((f) => ({ ...f, emoji: em }))}
-                        style={{ width: 32, height: 32, borderRadius: 8, border: catForm.emoji === em ? "2px solid " + PRIMARY : "1px solid rgba(173,20,87,0.2)", background: "#FFF", cursor: "pointer", fontSize: 16 }}>{em}</button>
+                        style={{ width: 32, height: 32, borderRadius: 8, border: catForm.emoji === em ? "2px solid " + PRIMARY : "1px solid rgba(109,58,117,0.2)", background: "#FFF", cursor: "pointer", fontSize: 16 }}>{em}</button>
                     ))}
                   </div>
                   <label style={lab}>Types (optional, second level, separate with commas)</label>
@@ -13160,15 +13160,15 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         const savedAddr = custProfile ? addrOf(custProfile) : "";
         const fmt = (ms) => (ms ? new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
         const stat = (label, value) => (
-          <div style={{ background: "rgba(173,20,87,0.05)", borderRadius: 12, padding: "10px 12px", textAlign: "center" }}>
+          <div style={{ background: "rgba(109,58,117,0.05)", borderRadius: 12, padding: "10px 12px", textAlign: "center" }}>
             <div style={{ fontSize: 15, fontWeight: 900, color: PRIMARY }}>{value}</div>
             <div style={{ fontSize: 10, color: MED, fontWeight: 600 }}>{label}</div>
           </div>
         );
         return (
           <>
-            <div onClick={() => setCustDetail(null)} style={{ position: "fixed", inset: 0, background: "rgba(45,10,63,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
-            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(700px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(173,20,87,0.3)" }}>
+            <div onClick={() => setCustDetail(null)} style={{ position: "fixed", inset: 0, background: "rgba(52,24,58,0.6)", zIndex: 200, backdropFilter: "blur(4px)" }} />
+            <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(700px,96vw)", maxHeight: "92vh", overflowY: "auto", background: "#FFF", borderRadius: 20, zIndex: 201, boxShadow: "0 24px 80px rgba(109,58,117,0.3)" }}>
               <div style={{ background: GRAD, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 2, borderRadius: "20px 20px 0 0" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <div style={{ width: 42, height: 42, borderRadius: "50%", background: "rgba(255,255,255,0.25)", color: "#FFF", fontWeight: 900, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>{(name || "C")[0].toUpperCase()}</div>
@@ -13214,7 +13214,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                 ) : list.map((o) => {
                   const st = ORDER_STATUSES.find((s) => s.value === o.status) || { label: (o.status || "").replace(/_/g, " "), color: MED, bg: "#EEE" };
                   return (
-                    <div key={o.id} style={{ border: "1px solid rgba(173,20,87,0.12)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
+                    <div key={o.id} style={{ border: "1px solid rgba(109,58,117,0.12)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
                         <div style={{ fontSize: 12, fontWeight: 800, color: DARK }}>
                           <span style={{ fontFamily: "monospace", color: PRIMARY }}>#{(o.id || "").slice(-6).toUpperCase()}</span>
@@ -13248,7 +13248,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           marginTop: 48,
           background: "rgba(255,255,255,0.6)",
           backdropFilter: BLUR,
-          borderTop: "1px solid rgba(173,20,87,0.15)",
+          borderTop: "1px solid rgba(109,58,117,0.15)",
           padding: "32px",
           textAlign: "center",
         }}
@@ -13268,7 +13268,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               width: 40,
               height: 40,
               borderRadius: "50%",
-              border: "2px solid rgba(173,20,87,0.3)",
+              border: "2px solid rgba(109,58,117,0.3)",
               objectFit: "cover",
             }}
           />
