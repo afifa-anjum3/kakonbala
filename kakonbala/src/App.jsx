@@ -2185,7 +2185,7 @@ function relTime(secs, nowMs) {
   return Math.floor(d / 86400) + " days ago";
 }
 
-const APP_VERSION = "v11 · plum & blush theme";
+const APP_VERSION = "v12 · responsive layout";
 
 // A slide whose picture already has its own words should be shown as-is
 function slideHasText(s) { return !!(s.tagline || s.headline || s.sub || s.promoCode); }
@@ -2791,6 +2791,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
   });
   const heroSlides = heroVisible.length ? heroVisible : defaultHeroSlides;
   const heroLenRef = React.useRef(4);
+  const heroTouch = React.useRef(0);
   heroLenRef.current = heroSlides.length;
   useEffect(() => {
     const t = setInterval(() => setHeroSlide((s) => (s + 1) % (heroLenRef.current || 1)), 4000);
@@ -4532,6 +4533,13 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             }}
           />
 
+          <button
+            onClick={() => setLang((l) => (l === "en" ? "bn" : "en"))}
+            style={{ width: "100%", textAlign: "left", padding: "11px 22px", background: "transparent", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, color: DARK, fontFamily: "inherit" }}
+          >
+            🌐 {lang === "en" ? "বাংলায় দেখুন" : "View in English"}
+          </button>
+
           {/* About & Contact */}
           <button
             onClick={() => {
@@ -4672,104 +4680,111 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
       </div>
 
       <style>{`
+        /* ═══ Responsive layer (phone ≤640 · tablet 641–1023 · laptop 1024–1439 · desktop 1440+ · large 1800+) ═══ */
         *, *::before, *::after { box-sizing: border-box; }
-        body { overflow-x: hidden; margin: 0; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { overflow-x: hidden; margin: 0; font-size: clamp(14px, 1.1vw, 17px); }
         img { max-width: 100%; }
+        input, select, textarea { min-width: 0; max-width: 100%; }
+        h1 { font-size: clamp(22px, 5vw, 44px); }
+        h2 { font-size: clamp(18px, 3.5vw, 28px); }
 
-        /* ── MOBILE (≤ 640px) ── */
-        @media (max-width: 640px) {
-          /* Header */
-          header { padding: 0 12px !important; height: 56px !important; }
-          header nav { display: none !important; }
-          /* Logo */
-          header img[alt="logo"] { width: 36px !important; height: 36px !important; }
-          /* Main padding */
-          main { padding: 10px 12px !important; }
-          /* Grids → 1 column */
-          .kk-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
-          .kk-grid-2 { grid-template-columns: repeat(2,1fr) !important; gap: 8px !important; }
-          /* Hero */
-          .kk-hero-wrap { height: 220px !important; }
-          .kk-hero-content { padding: 16px !important; max-width: 95% !important; }
-          .kk-hero-h1 { font-size: 22px !important; }
-          .kk-hero-h2 { font-size: 20px !important; }
-          .kk-hero-tagline { font-size: 10px !important; }
-          /* Search bar */
-          .kk-search-cat { display: none !important; }
-          .kk-search-tags { display: none !important; }
-          /* Stats bar */
-          .kk-stats { grid-template-columns: repeat(2,1fr) !important; }
-          /* Modals - fullscreen */
-          .kk-modal { width: 100vw !important; max-height: 100vh !important; border-radius: 0 !important; top: 0 !important; left: 0 !important; transform: none !important; }
-          .kk-modal-grid { grid-template-columns: 1fr !important; }
-          /* Cart */
-          .kk-cart { width: 100vw !important; }
-          /* Side menu */
-          .kk-sidebar { width: 85vw !important; }
-          /* Features */
-          .kk-features { grid-template-columns: repeat(2,1fr) !important; }
-          /* Dashboard */
-          .kk-dash-grid { grid-template-columns: repeat(2,1fr) !important; }
-          /* About section */
-          .kk-about { grid-template-columns: 1fr !important; }
-          /* Why section */
-          .kk-why { grid-template-columns: repeat(2,1fr) !important; }
-          /* Reviews */
-          .kk-reviews { grid-template-columns: 1fr !important; }
-          /* Hide some header icons */
-          .kk-lang { display: none !important; }
-          .kk-tagline-text { display: none !important; }
-          /* Touch friendly */
-          button, select, input { min-height: 40px; }
+        /* page width grows with the screen; the header lines up with the content */
+        :root { --kk-w: 1140px; }
+        @media (min-width: 1440px) { :root { --kk-w: 1320px; } }
+        @media (min-width: 1800px) { :root { --kk-w: 1560px; } }
+        @media (min-width: 2300px) { :root { --kk-w: 1900px; } }
+        main { max-width: var(--kk-w) !important; }
+        .kk-header { padding-left: max(32px, calc((100% - var(--kk-w)) / 2 + 32px)) !important; padding-right: max(32px, calc((100% - var(--kk-w)) / 2 + 32px)) !important; }
+        @media (min-width: 1440px) { [style*="minmax(180px, 1fr)"] { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; } }
+
+        /* admin tab strip (the long admin menu cannot fit in the header on small screens) */
+        .kk-subnav { display: none; }
+        .kk-subnav::-webkit-scrollbar { display: none; }
+        @media (max-width: 1099px) {
+          .kk-nav-admin { display: none !important; }
+          .kk-subnav { display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px; background: #FFFFFF; border-bottom: 1px solid #F1E4F1; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+          .kk-subnav button { flex: 0 0 auto; white-space: nowrap; }
         }
 
-        /* ── TABLET (641px – 1023px) ── */
+        /* windows (checkout, login, product, admin pop-ups…) never exceed the screen */
+        [style*="position: fixed"][style*="translate(-50%"] { max-width: calc(100vw - 16px) !important; max-height: calc(100vh - 16px) !important; max-height: calc(100dvh - 16px) !important; }
+        [style*="position: fixed"][style*="width: 300px"] { max-width: 86vw !important; }
+        [style*="position: fixed"][style*="width: 360px"] { max-width: calc(100vw - 16px) !important; }
+
+        /* tables scroll inside their own box instead of widening the page */
+        .kk-tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+        .kk-tablewrap > table { min-width: 560px; }
+
+        /* hero banner */
+        .kk-hero { height: clamp(200px, 40vw, 400px) !important; }
+        @media (min-width: 1025px) { .kk-hero { height: clamp(340px, 30vw, 520px) !important; } }
+
+        @media (max-width: 900px) { [style*="right: -20px"] { right: 0 !important; } [style*="left: -20px"] { left: 0 !important; } }
+        /* an opened order row stays as wide as the screen (not as wide as the whole table) */
+        @media (max-width: 900px) {
+          .kk-tablewrap td[colspan] > div { position: sticky; left: 0; width: calc(100vw - 56px); max-width: calc(100vw - 56px); }
+          .kk-tablewrap td[colspan] [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
+        }
+
+        /* ── TABLET (641–1023) ── */
         @media (min-width: 641px) and (max-width: 1023px) {
           main { padding: 16px 20px !important; }
-          .kk-grid { grid-template-columns: repeat(2,1fr) !important; }
-          .kk-hero-wrap { height: 300px !important; }
-          .kk-hero-h1 { font-size: 30px !important; }
-          .kk-hero-h2 { font-size: 28px !important; }
-          .kk-dash-grid { grid-template-columns: repeat(2,1fr) !important; }
-          .kk-about { grid-template-columns: 1fr !important; }
-          .kk-features { grid-template-columns: repeat(2,1fr) !important; }
-          .kk-modal-grid { grid-template-columns: 1fr !important; }
-          .kk-reviews { grid-template-columns: repeat(2,1fr) !important; }
+          .kk-header { padding-left: 16px !important; padding-right: 16px !important; }
+          .kk-hero { height: clamp(260px, 42vw, 360px) !important; }
+          .kk-hero-content { padding: 30px 64px !important; max-width: 80% !important; }
+          [style*="grid-template-columns: repeat(4, 1fr)"]:not(.kk-stats), [style*="grid-template-columns: repeat(4,1fr)"]:not(.kk-stats) { grid-template-columns: repeat(2, 1fr) !important; }
+          .kk-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+          .kk-reviews, .kk-about, .kk-dash-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          [style*="font-size: 9px"], [style*="font-size: 10px"] { font-size: 11px !important; }
         }
-      `}</style>
+        @media (max-width: 760px) {
+          /* the product window: picture on top, details below */
+          [style*="position: fixed"][style*="translate(-50%"][style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+          [style*="min-height: 500px"] { min-height: 0 !important; border-radius: 20px 20px 0 0 !important; }
+          [style*="height: 420px"] { height: min(300px, 70vw) !important; }
+        }
 
-      <style>{`
-        *,*::before,*::after { box-sizing:border-box; }
-        body { overflow-x:hidden; font-size:clamp(13px,1.2vw,16px); }
-        img { max-width:100%; }
-        html { font-size:clamp(13px,1.5vw,16px); }
-        h1 { font-size:clamp(22px,5vw,44px); }
-        h2 { font-size:clamp(18px,3.5vw,28px); }
-        .kk-hero { height:clamp(200px,40vw,400px) !important; }
-        @media(max-width:640px){
-          main { padding:10px 12px !important; }
-          header { padding:0 12px !important; height:56px !important; }
-          header nav { display:none !important; }
-          .kk-grid-3 { grid-template-columns:repeat(2,1fr) !important; gap:10px !important; }
-          .kk-grid-4 { grid-template-columns:repeat(2,1fr) !important; gap:8px !important; }
-          .kk-stats { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-reviews { grid-template-columns:1fr !important; }
-          .kk-modal-full { width:100vw !important; max-height:100vh !important; border-radius:0 !important; top:0 !important; left:0 !important; transform:none !important; }
-          .kk-cart { width:100vw !important; }
-          .kk-sidebar { width:85vw !important; }
-          .kk-dash-grid { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-about { grid-template-columns:1fr !important; }
-          .kk-why { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-features { grid-template-columns:repeat(2,1fr) !important; }
-          button,select,input { min-height:38px; }
+        /* ── PHONE (≤640) ── */
+        @media (max-width: 640px) {
+          main { padding: 10px 12px !important; }
+          .kk-header { padding-left: 10px !important; padding-right: 10px !important; height: 56px !important; }
+          .kk-nav, .kk-lang, .kk-tagline-text, .kk-user-name { display: none !important; }
+          .kk-header img[alt="logo"] { width: 34px !important; height: 34px !important; }
+          .kk-brand { font-size: 17px !important; }
+          .kk-hright { gap: 4px !important; }
+          .kk-icon { width: 34px !important; height: 34px !important; font-size: 15px !important; }
+          .kk-bell { padding: 4px !important; }
+          .kk-login { padding: 7px 12px !important; }
+          .kk-cart-btn { padding: 7px 11px !important; }
+          header input[placeholder="Search products..."] { width: 96px !important; }
+          /* centered windows use the whole width */
+          [style*="position: fixed"][style*="translate(-50%"] { width: calc(100vw - 16px) !important; }
+          [style*="position: fixed"][style*="width: 360px"] { width: calc(100vw - 16px) !important; left: 8px !important; right: 8px !important; }
+          .kk-modal { width: 100vw !important; max-height: 100vh !important; border-radius: 0 !important; top: 0 !important; left: 0 !important; transform: none !important; }
+          /* grids */
+          [style*="grid-template-columns: repeat(4, 1fr)"], [style*="grid-template-columns: repeat(4,1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+          [style*="grid-template-columns: 2fr 1fr"] { grid-template-columns: 1fr !important; }
+          [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+          .kk-grid-3 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+          .kk-stats { grid-template-columns: repeat(2, 1fr) !important; }
+          .kk-reviews, .kk-about { grid-template-columns: 1fr !important; }
+          .kk-dash-grid, .kk-why, .kk-features { grid-template-columns: repeat(2, 1fr) !important; }
+          /* banner */
+          .kk-hero { height: clamp(190px, 54vw, 260px) !important; }
+          .kk-hero-arrow { display: none !important; }
+          .kk-hero-content { padding: 18px 18px !important; max-width: 100% !important; }
+          /* readable text */
+          [style*="font-size: 9px"], [style*="font-size: 9.5px"], [style*="font-size: 10px"], [style*="font-size: 10.5px"], [style*="font-size: 11px"] { font-size: 12px !important; }
         }
-        @media(min-width:641px) and (max-width:1023px){
-          main { padding:16px 20px !important; }
-          .kk-grid-3 { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-grid-4 { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-about { grid-template-columns:1fr !important; }
-          .kk-dash-grid { grid-template-columns:repeat(2,1fr) !important; }
-          .kk-reviews { grid-template-columns:repeat(2,1fr) !important; }
+        @media (max-width: 440px) { .kk-brandtext { display: none !important; } }
+        @media (max-width: 340px) { .kk-wish { display: none !important; } }
+
+        /* finger-friendly controls on touch screens */
+        @media (pointer: coarse) {
+          button:not([style*="padding: 0px"]):not([style*="border-radius: 50%"]):not([aria-label^="Slide"]) { min-height: 36px; min-width: 32px; }
+          [style*="width: 28px"][style*="height: 28px"][style*="border-radius: 50%"] { width: 34px !important; height: 34px !important; }
+          select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) { min-height: 38px; }
         }
       `}</style>
       {/* ANNOUNCEMENT BAR */}
@@ -4804,6 +4819,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
 
       {/* MAIN HEADER */}
       <header
+        className="kk-header"
         style={{
           background: "rgba(255,255,255,0.88)",
           backdropFilter: "blur(20px)",
@@ -4887,8 +4903,9 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               objectFit: "cover",
             }}
           />
-          <div>
+          <div className="kk-brandtext">
             <div
+              className="kk-brand"
               style={{
                 fontSize: 20,
                 fontWeight: 900,
@@ -4901,6 +4918,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               {t.shopName}
             </div>
             <div
+              className="kk-tagline-text"
               style={{
                 fontSize: 9,
                 color: MED,
@@ -4914,7 +4932,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         </div>
 
         {/* Navigation */}
-        <nav style={{ display: "flex", gap: 2, alignItems: "center" }}>
+        <nav className={"kk-nav" + (isAdmin ? " kk-nav-admin" : "")} style={{ display: "flex", gap: 2, alignItems: "center" }}>
           {(isAdmin
             ? [
                 ["home", "Home"],
@@ -4957,10 +4975,10 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
         </nav>
 
         {/* Right icons */}
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        <div className="kk-hright" style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {/* 🔔 Notification Bell */}
           {(
-            <button onClick={()=>{ if (showNotifPanel) setShowNotifPanel(false); else openNotifPanel(); }}
+            <button className="kk-bell" onClick={()=>{ if (showNotifPanel) setShowNotifPanel(false); else openNotifPanel(); }}
               style={{ position:"relative",background:"none",border:"none",cursor:"pointer",fontSize:20,padding:"4px 6px",display:"flex",alignItems:"center" }}>
               🔔
               {notifications.filter(isUnread).length>0&&(
@@ -5027,6 +5045,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             </div>
           ) : (
             <button
+              className="kk-icon"
               onClick={() => setSearchOpen(true)}
               style={{
                 background: "rgba(255,255,255,0.5)",
@@ -5047,6 +5066,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           )}
           {/* Wishlist */}
           <button
+            className="kk-icon kk-wish"
             onClick={() => setTab("wishlist")}
             style={{
               background: "rgba(255,255,255,0.5)",
@@ -5088,6 +5108,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           </button>
           {/* Lang */}
           <button
+            className="kk-lang"
             onClick={() => setLang((l) => (l === "en" ? "bn" : "en"))}
             style={{
               background: "rgba(255,255,255,0.5)",
@@ -5107,6 +5128,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           {user ? (
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span
+                className="kk-user-name"
                 style={{
                   fontSize: 11,
                   color: MED,
@@ -5138,6 +5160,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
             </div>
           ) : (
             <button
+              className="kk-login"
               onClick={() => {
                 setShowAuth(true);
                 setAuthError("");
@@ -5149,6 +5172,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           )}
           {/* Cart */}
           <button
+            className="kk-cart-btn"
             onClick={() => setCartOpen(true)}
             style={{
               ...btn,
@@ -5177,6 +5201,16 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
           </button>
         </div>
       </header>
+      {isAdmin && (
+        <div className="kk-subnav">
+          {[["home","Home"],["shop","Shop"],["collections","Collections"],["dashboard","Dashboard"],["inventory","Inventory"],["orders","Orders"],["reviews","Reviews 🌟"]].map(([key, label]) => (
+            <button key={key} onClick={() => setTab(key)}
+              style={{ border: "1px solid " + (tab === key ? PRIMARY : "#E8D8E8"), background: tab === key ? PRIMARY : "#FFF", color: tab === key ? "#FFF" : DARK, padding: "7px 16px", borderRadius: 20, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* TOAST */}
       {notif && (
@@ -5311,7 +5345,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   ))}
                 </div>
               </div>
-              <div className="kk-hero" style={{ position:"relative",overflow:"hidden",height:400,borderRadius:"0 0 20px 20px",boxShadow:"0 12px 40px rgba(109,58,117,0.2)" }}>
+              <div className="kk-hero" onTouchStart={(e)=>{heroTouch.current=e.touches[0].clientX;}} onTouchEnd={(e)=>{const dx=e.changedTouches[0].clientX-heroTouch.current;if(Math.abs(dx)>40)setHeroSlide((s)=>(s+(dx<0?1:heroSlides.length-1))%heroSlides.length);}} style={{ position:"relative",overflow:"hidden",height:400,borderRadius:"0 0 20px 20px",boxShadow:"0 12px 40px rgba(109,58,117,0.2)" }}>
                 {heroSlides.map((slide,i)=>{
                   const theme = resolveTheme(slide.theme);
                   const active = heroSlide === i;
@@ -5334,7 +5368,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       : <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,"+theme.a+","+theme.b+")" }}/>
                     }
                     <div style={{ position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(52,24,58,0.75) 0%,rgba(52,24,58,0.3) 55%,transparent 100%)" }}/>
-                    <div style={{ position:"relative",zIndex:2,padding:"50px 72px",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"60%" }}>
+                    <div className="kk-hero-content" style={{ position:"relative",zIndex:2,padding:"50px 72px",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"60%" }}>
                       {slide.tagline ? <div style={{ fontSize:11,color:"rgba(255,255,255,0.85)",letterSpacing:3,textTransform:"uppercase",fontWeight:600,marginBottom:10 }}>{slide.tagline}</div> : null}
                       {slide.headline ? <h1 style={{ fontSize:"clamp(22px,4vw,44px)",fontWeight:900,color:"#FFF",lineHeight:1.15,margin:"0 0 6px",textShadow:"0 2px 12px rgba(0,0,0,0.3)" }}>{slide.headline}</h1> : null}
                       {slide.sub ? <h2 style={{ fontSize:"clamp(20px,3.5vw,42px)",fontWeight:900,background:"linear-gradient(90deg,#F4DDF6,#FFF0FA)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",margin:"0 0 20px",lineHeight:1.15 }}>{slide.sub}</h2> : null}
@@ -5360,11 +5394,11 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   </div>
                   );
                 })}
-                <div style={{ position:"absolute",bottom:16,left:"50%",transform:"translateX(-50%)",display:"flex",gap:8,zIndex:5 }}>
-                  {heroSlides.map((_,i)=>(<button key={i} onClick={()=>setHeroSlide(i)} style={{ width:i===heroSlide?28:8,height:8,borderRadius:4,border:"none",cursor:"pointer",background:i===heroSlide?"#FFF":"rgba(255,255,255,0.4)",transition:"all 0.3s" }}/>))}
+                <div style={{ position:"absolute",bottom:4,left:"50%",transform:"translateX(-50%)",display:"flex",gap:0,zIndex:5 }}>
+                  {heroSlides.map((_,i)=>(<button key={i} aria-label={"Slide "+(i+1)} onClick={()=>setHeroSlide(i)} style={{ background:"none",border:"none",padding:"10px 6px",cursor:"pointer",display:"flex",alignItems:"center" }}><span style={{ display:"block",width:i===heroSlide?28:8,height:8,borderRadius:4,background:i===heroSlide?"#FFF":"rgba(255,255,255,0.4)",transition:"all 0.3s" }}/></button>))}
                 </div>
-                <button onClick={()=>setHeroSlide(s=>(s+heroSlides.length-1)%heroSlides.length)} style={{ position:"absolute",left:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>‹</button>
-                <button onClick={()=>setHeroSlide(s=>(s+1)%heroSlides.length)} style={{ position:"absolute",right:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>›</button>
+                <button className="kk-hero-arrow" onClick={()=>setHeroSlide(s=>(s+heroSlides.length-1)%heroSlides.length)} style={{ position:"absolute",left:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>‹</button>
+                <button className="kk-hero-arrow" onClick={()=>setHeroSlide(s=>(s+1)%heroSlides.length)} style={{ position:"absolute",right:14,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.2)",border:"1px solid rgba(255,255,255,0.4)",color:"#FFF",width:40,height:40,borderRadius:"50%",cursor:"pointer",fontSize:20,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",zIndex:5 }}>›</button>
               </div>
               <div className="kk-stats" style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",background:"rgba(255,255,255,0.92)",backdropFilter:"blur(12px)",borderRadius:"0 0 16px 16px",padding:"12px 0",marginBottom:40,boxShadow:"0 4px 20px rgba(109,58,117,0.08)" }}>
                 {[[products.length+"+","Products"],["500+","Customers"],["5★","Rating"],["Free","Dhaka Delivery"]].map(([val,label],i)=>(
@@ -6063,6 +6097,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   Why Choose কাঁকনবালা?
                 </h3>
                 <div
+                  className="kk-why"
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(4,1fr)",
@@ -8197,7 +8232,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                   No promo codes yet. Create one above!
                 </div>
               ) : (
-                <table
+                <div className="kk-tablewrap"><table
                   style={{
                     width: "100%",
                     borderCollapse: "collapse",
@@ -8321,7 +8356,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               )}
             </div>
           </div>
@@ -8809,7 +8844,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               </ErrorBoundary>
             )}
             <div style={{ ...glass, overflow: "hidden" }}>
-              <table
+              <div className="kk-tablewrap"><table
                 style={{
                   width: "100%",
                   borderCollapse: "collapse",
@@ -9019,7 +9054,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
         )}
@@ -9080,7 +9115,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
               ))}
             </div>
             <div style={{ ...glass, overflow: "hidden", marginBottom: 18 }}>
-              <table
+              <div className="kk-tablewrap"><table
                 style={{
                   width: "100%",
                   borderCollapse: "collapse",
@@ -9207,7 +9242,7 @@ getDoc(doc(db,"settings","banners")).then(snap=>{
                     );
                   })}
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div
               style={{
